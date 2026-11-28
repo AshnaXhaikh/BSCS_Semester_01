@@ -1,18 +1,78 @@
- Operating Systems: Security Attacks from inside
+# Operating Systems: Security Attacks from Inside
 
-Once an intruder (or perhaps an authorized user with malicious intent) gains access to a computer system, the next step is usually to explore, looking for information of interest or for places to insert destructive software. This is a straight- forward process if the prowler has gained access to the administrator’s account, which is why the administrator’s password is closely guarded. If, however, access is through a general user’s account, it becomes necessary to trick the operating sys- tem into allowing the intruder to reach beyond the privileges granted to that user. For example, the intruder may try to trick the memory manager into allowing a process to access main memory cells outside its allotted area, or the prowler may try to trick the file manager into retrieving files whose access should be denied.
+## 1. Nature of Insider & Post-Login Attacks
+* **Who is the Attacker?** Either an external intruder who has already bypassed login controls, or an authorized insider acting with malicious intent.
+* **Primary Objective:** Explore the system to steal sensitive information or locate areas to insert destructive software (malware).
+* **Two Scenarios of Access:**
+  1. **Administrator Account Compromised:** Exploration and modification are trivial because full privileges are already granted—this is why administrator passwords must be strictly guarded.
+  2. **General User Account Compromised:** The attacker has restricted privileges and must **trick the operating system** into granting unauthorized access beyond those limits.
+* **Common Targets for Privilege Escalation:**
+  * **Memory Manager:** Tricking the OS into letting a process access main memory cells outside its assigned region.
+  * **File Manager:** Tricking the OS into retrieving restricted files that the user should not be allowed to read or modify.
 
-Today’s CPUs are enhanced with features that are designed to foil such attempts. As an example, consider the need to restrict a process to the area of main memory assigned to it by the memory manager. Without such restrictions, a process could erase the operating system from main memory and take control of the computer itself. To counter such attempts, CPUs designed for multiprogramming systems typically contain special-purpose registers in which the operating system can store the upper and lower limits of a process’s allotted memory area. Then, while performing the process, the CPU compares each memory reference to these registers to ensure that the reference is within the designated limits. If the reference is found to be outside the process’s designated area, the CPU automatically transfers control back to the operating system (by performing an interrupt sequence) so that the operating system can take appropriate action.
+---
 
-Embedded in this illustration is a subtle but significant problem. Without further security features, a process could still gain access to memory cells outside of its designated area merely by changing the special-purpose registers that contain its memory limits. That is, a process that wanted access to additional memory could merely increase the value in the register containing the upper memory limit and then proceed to use the additional memory space without approval from the operating system.
+## 2. Hardware Defense #1: Memory Protection Registers
+* **The Threat:** Without memory boundaries, a malicious or buggy process could overwrite the operating system itself in main memory and hijack full control of the machine.
+* **How CPUs Prevent This:**
+  1. Modern multiprogramming CPUs include **special-purpose registers** (base/bounds or upper and lower limit registers).
+  2. The OS loads the **upper and lower memory limits** of a process's allotted memory area into these registers.
+  3. During execution, the CPU checks **every single memory reference** against these limit registers.
+  4. **Violation Response:** If a process tries to access an address outside its designated boundaries, the CPU immediately triggers an **interrupt sequence**, transferring control back to the OS to handle the violation (e.g., terminating the offending process).
 
-To protect against such actions, CPUs for multiprogramming systems are designed to operate in one of two privilege levels; we will call one “privileged mode,” the other we will call “non-privileged mode.” When in privileged mode, the CPU is able to execute all the instructions in its machine language. How- ever, when in non-privileged mode, the list of acceptable instructions is limited. The instructions that are available only in privileged mode are called privileged instructions. (Typical examples of privileged instructions include instructions that change the contents of memory limit registers and instructions that change the current privilege mode of the CPU.) An attempt to execute a privileged instruction when the CPU is in non-privileged mode causes an interrupt. This interrupt converts the CPU to privileged mode and transfers control to an interrupt handler within the operating system.
+---
 
-When first turned on, the CPU is in privileged mode. Thus, when the operat- ing system starts at the end of the boot process, all instructions are executable. However, each time the operating system allows a process to start a time slice, it switches the CPU to nonprivileged mode by executing a “change privilege mode” instruction. In turn, the operating system will be notified if the process attempts to execute a privileged instruction, and thus the operating system will be in posi- tion to maintain the integrity of the computer system.
+## 3. Hardware Defense #2: CPU Privilege Levels (Dual-Mode Operation)
+* **The Loophole in Memory Registers Alone:** If a regular process could modify the special-purpose registers holding its own memory limits, it could simply increase its upper limit register and access unauthorized memory freely.
+* **The Solution (Two CPU Execution Modes):**
+  1. **Privileged Mode (Kernel / Supervisor Mode):**
+     * The CPU can execute **all** instructions in its machine language instruction set.
+     * Reserved strictly for the Operating System.
+  2. **Non-Privileged Mode (User Mode):**
+     * The CPU can only execute a **restricted subset** of safe instructions.
+     * Used whenever regular user processes are running.
 
-Privileged instructions and the control of privilege levels is the major tool available to operating systems for maintaining security. However, the use of these tools is a complex component of an operating system’s design, and errors continue to be found in current systems. A single flaw in privilege level control can open the door to disaster from malicious programmers or from inadvertent programming errors. If a process is allowed to alter the timer that controls the system’s multiprogramming system, that process can extend its time slice and dominate the machine. If a process is allowed to access peripheral devices directly, then it can read files without supervision by the system’s file manager. If a process is allowed to access memory cells outside its allotted area, it can read and even alter data being used by other processes. Thus,
+### Privileged Instructions
+* **Definition:** Machine-language instructions that can **only** be executed when the CPU is in **privileged mode**.
+* **Key Examples:**
+  * Modifying memory limit registers.
+  * Changing the CPU's current privilege mode.
+  * Altering hardware timers or directly accessing peripheral devices.
+* **Violation Mechanism:** If a process in non-privileged mode attempts to execute a privileged instruction, the CPU automatically triggers an **interrupt**, which switches the CPU back into **privileged mode** and hands control to an **OS interrupt handler**.
 
+---
 
+## 4. Lifecycle of CPU Privilege Switching
+1. **System Boot:** When the computer is first powered on, the CPU starts in **privileged mode**, allowing the OS to initialize hardware and execute all instructions during startup.
+2. **Dispatching a User Process:** Before giving a user process a time slice to run, the OS executes a *"change privilege mode"* instruction to switch the CPU into **non-privileged mode**.
+3. **Monitoring & Traps:** While the process runs in non-privileged mode, any attempt to breach memory limits or run privileged instructions triggers an interrupt, returning control (and privileged mode) safely back to the OS.
 
+---
 
-maintaining security continues to be an important task of an administrator as well as a goal in operating system design.
+## 5. Risks of Flaws in Privilege Control
+Even though privilege levels are the OS's primary security mechanism, designing them is complex, and software/hardware bugs still occur. A single flaw in privilege control can lead to system-wide compromise:
+
+| Compromised Resource / Mechanism | Resulting Impact on System Security |
+| :--- | :--- |
+| **Multiprogramming Timer** | A process can extend its own time slice indefinitely, monopolizing the CPU and starving other processes. |
+| **Peripheral Devices** | A process can bypass the **File Manager** and read/write files directly on storage devices without authorization checks. |
+| **Memory Bounds / Limits** | A process can read sensitive data or corrupt memory belonging to other active processes or the OS itself. |
+
+---
+
+## 6. Quick Exam Review (Key Definitions & Q&A)
+
+| Term | Exam-Ready Definition |
+| :--- | :--- |
+| **Special-Purpose Limit Registers** | CPU registers storing the upper and lower memory boundaries assigned to a process, checked on every memory access. |
+| **Privileged Mode** | The CPU execution state in which all machine instructions are permitted (used by the OS). |
+| **Non-Privileged Mode** | The restricted CPU execution state used for user processes where dangerous hardware/control instructions are blocked. |
+| **Privileged Instructions** | Machine instructions restricted exclusively to privileged mode (e.g., changing limit registers or switching CPU modes). |
+
+### Practice Questions
+* **Q1: Why are special-purpose memory limit registers alone not enough to protect main memory?**
+  * *Answer:* Because without privilege restrictions, a malicious process could simply execute instructions to change the values inside its own upper/lower limit registers and grant itself access to more memory.
+* **Q2: What happens when a user process tries to execute a privileged instruction in non-privileged mode?**
+  * *Answer:* The CPU refuses to execute the instruction and triggers an interrupt, which switches the CPU to privileged mode and transfers control to an interrupt handler inside the operating system.
+* **Q3: What are three consequences if a flaw allows a user process to bypass privilege restrictions?**
+  * *Answer:* (1) Altering the system timer to hog CPU time, (2) accessing peripheral devices directly to bypass file manager permissions, and (3) reading or altering memory belonging to other processes.
