@@ -1,0 +1,21 @@
+#include <iostream>
+using namespace std;
+
+// Essential String Operations and Algorithms
+int main()
+{
+	char name[] = "Ashna Imtiaz";
+	int length = 0;
+	
+	while (name[length] != '\0') {
+	       length++;
+	}
+	cout << "There are " << length << " characters in " << name << endl;
+	return 0;
+}
+
+// OUTPUT
+// There are 12 characters in Ashna Imtiaz
+
+// --------------------------------
+// Process exited after 0.1646 seconds with return value 0
