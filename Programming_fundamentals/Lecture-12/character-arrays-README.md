@@ -1,6 +1,6 @@
 # Character Arrays — Important Concept
 
-📁 **Reference:** `character-arrays-IMPORTANT-CONCEPT.cpp`
+📁 **Reference:** `character-arrays-IMPORTANT-CONCEPT-01.cpp` and `character-arrays-IMPORTANT-CONCEPT-02.cpp`
 
 ## 1. Array Size and Memory Allocation
 
