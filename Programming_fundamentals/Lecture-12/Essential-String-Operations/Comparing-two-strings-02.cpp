@@ -1,51 +1,47 @@
 #include <iostream>
 using namespace std;
 
-// Essential String Operations and Algorithms
-
 // function prototype
-bool areStringsEqual(const char str1[], const char str2[]);
+bool areStrSame(const char str[], const char str2[]);
 
-int main()
-{
-	char w1[20], w2[20];
+int main() {
+	char word[50], word2[50];
+	cout << "Enter 1st word: ";
+	cin.getline(word, 50);
 	
-	cout << "Enter 1st word to match: ";
-	cin.getline(w1, 20);
+	cout << "Enter 2nd word: ";
+	cin.getline(word2, 50);
 	
-	cout << endl;
-	cout << "Enter 2nd word to match: ";
-	cin.getline(w2, 20);
+	bool found = areStrSame(word, word2);
 	
-	bool found = areStringsEqual(w1, w2);
 	if (found) {
-		cout << "Result: "<< w1 << " & "<< w2 << " are Equal!" << endl;
+		cout << "both are same!" << endl;
 	} else {
-		cout << "Result: "<< w1 << " & "<< w2 << " are NOT Equal!" << endl; 
+		cout << "Not same at all!"<< endl;
 	}
 	
-	return 0;
+	return 0; 
 }
 
-bool areStringsEqual(const char str1[], const char str2[]) {
+bool areStrSame(const char str[], const char str2[]){
 	int i = 0;
-	while (str1[i] != '\0' || str2[i] != '\0'){
-		if (str1[i] != str2[i])
-		{
+	while (str[i] != '\0' || str2[i] != '\0'){
+		if (str[i] != str2[i]) {
 			return false;
 		}
 		i++;
 	}
-	return str1[i] == str2[i];
+	return true;
 }
+---------- OUTPUT -----------
+// Enter 1st word: ASHNA IMTIAZ
+// Enter 2nd word: ASHNA IMTIAZ
+// both are same!
+	
+// Enter 1st word: Ashna imtiaz
+// Enter 2nd word: Ashna Imtiaz
+// Not same at all!
 
-// Enter 1st word to match: hello
-
-// Enter 2nd word to match: Hello
-// Result: hello & Hello are NOT Equal!
------------------------------------------
-// Enter 1st word to match: Ashna
-
-// Enter 2nd word to match: Ashna
-// Result: Ashna & Ashna are Equal!
-
+// Enter 1st word: HELLO WORLD
+// Enter 2nd word: HELLO WORLD
+// both are same!
