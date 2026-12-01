@@ -49,4 +49,12 @@ void swapSel(int arr[], int size) {
 	arr[0] = arr[size-1];
 	arr[size-1] = temp;
 }
+----------- Output -------------
+// Enter 3 integers for the array:
+// Enter element [0]: 3
+// Enter element [1]: 1
+// Enter element [2]: 0
 
+// original array: 3 1 0
+// Swapping first and last....
+// Swapped first and last: 0 1 3
