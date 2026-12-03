@@ -1,0 +1,75 @@
+                    INTERNET APPLICATIONS
+                             |
+                 Network-Based Applications
+                             |
+                  Use NETWORK PROTOCOLS
+                  (Rules of Communication)
+                             |
+                      CLIENT–SERVER
+                             |
+                 Client = Requests Service
+                 Server = Provides Service
+                             |
+       ┌─────────────────────┼─────────────────────┐
+       |                     |                     |
+  TRADITIONAL            COMMUNICATION          MEDIA
+  APPLICATIONS            SERVICES              SERVICES
+       |                     |                     |
+  ┌────┼─────┐          ┌────┴────┐          MULTIMEDIA
+  |    |     |          |         |           STREAMING
+ NNTP FTP  Telnet      EMAIL     VoIP             |
+  |    |     |          |         |           Audio + Video
+ News Files Remote   Electronic  Voice          in Real Time
+       Access          Messages  over Internet      |
+        |                |         |           Netflix
+       SSH             IM / Chat   P2P          YouTube
+        |                |         |
+   Secure Remote     Online       Two processes
+      Access        Communication exchange audio
+                              data directly
+
+
+                    IMPORTANT PROTOCOLS
+                             |
+        ┌────────┬────────┬────────┬────────┬────────┐
+        |        |        |        |        |
+       NNTP     FTP    Telnet    SSH      HTTP
+        |        |        |        |        |
+       News    Files   Remote   Secure    Web
+                      Access   Remote  Communication
+                               Access
+                                        |
+                              Browser ↔ Web Server
+
+
+                         HTTP EVOLUTION
+                                |
+                 Sophisticated Browsers & Servers
+                                |
+                  Many Activities Through Webpages
+                                |
+                    HTTP Becomes Common Protocol
+                                |
+                  Specialized Apps Still Have Uses
+
+
+                         VoIP CHALLENGES
+                                |
+             ┌──────────────────┼─────────────────┐
+             |                  |                 |
+        Call Management   Telephone Integration  Emergency
+                                                Services
+                                                    |
+                                           Government Rules
+                                           / Taxation / Bans
+
+
+                      MULTIMEDIA STREAMING
+                                |
+                       Continuous Delivery
+                         of Audio & Video
+                                |
+                       No Need to Download
+                       Entire File First
+                                |
+                       High Bandwidth Usage
