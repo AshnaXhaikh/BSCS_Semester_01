@@ -96,3 +96,10 @@
                    Destination Server
                            |
                      Communication
+
+1. IP Address → Identifies a machine.
+2. Domain Name → Human-readable name for a domain.
+3. DNS → Connects domain names with IP addresses.
+Remember the complete flow:
+Domain → DNS Lookup → Name Server → IP Address → Destination
+This is the central idea of Internet Addressing.
