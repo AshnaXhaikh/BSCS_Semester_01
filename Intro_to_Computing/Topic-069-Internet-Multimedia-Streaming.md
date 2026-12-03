@@ -191,3 +191,15 @@ A CDN provides distributed content servers; Anycast helps route users' requests 
 - **Anycast:** Same IP address used by multiple servers.
 
 **Core Concept:** Streaming delivers media continuously, distribution architectures manage the delivery workload, and CDNs with Anycast help deliver content efficiently to users around the world.
+
+🧠 Important MCQ Distinctions
+- Who sends separate streams? → N-Unicast.
+- Who shares media chunks? → P2P peers.
+- Who duplicates packets? → IP Multicast routers.
+- Why Unicast for on-demand? → Different playback positions.
+- What reduces origin server workload? → CDN.
+- What uses the same IP on multiple servers? → Anycast.
+- Does Anycast always select the geographically nearest server? → No, it generally follows the best network route.
+- What temporarily stores incoming media? → Buffer.
+- What is variation in packet arrival time? → Jitter.
+- What is delay in data delivery? → Latency.
