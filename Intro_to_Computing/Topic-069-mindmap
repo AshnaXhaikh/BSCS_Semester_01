@@ -1,0 +1,370 @@
+
+                  NETWORKING AND THE INTERNET
+                            |
+                    INTERNET APPLICATIONS
+                            |
+                 INTERNET MULTIMEDIA STREAMING
+                            |
+             Continuous Delivery of Audio and Video
+                         Over Internet
+                            |
+                Playback Before Complete File
+                       Is Downloaded
+                            |
+                ┌───────────┴───────────┐
+                |                       |
+            DOWNLOADING              STREAMING
+                |                       |
+        Complete File First       Play While Receiving
+                |                       |
+        Saved to Storage           Temporarily Stored
+                                   in Buffer
+                |                       |
+        Example: Movie              Example: Netflix
+
+
+                    STREAMING vs DOWNLOADING
+                            |
+       ┌────────────────────┼────────────────────┐
+       |                    |                    |
+    BANDWIDTH             BITRATE            COMPRESSION
+       |                    |                    |
+   Data Transferred     Bits Transmitted     Reduces Media
+   Per Second           Per Second            File Size
+                                                 |
+                                              MPEG / MP3
+                            |
+       ┌────────────────────┼────────────────────┐
+       |                    |                    |
+    BUFFERING             LATENCY              JITTER
+       |                    |                    |
+   Temporary Storage     Delay in Data        Variation in
+   of Incoming Data      Delivery             Packet Arrival
+                                                Times
+                            |
+                       PACKET LOSS
+                            |
+                  Packets Fail to Reach
+                     Their Destination
+                            |
+                   WHY THEY MATTER
+                            |
+                Media Must Arrive in Time
+                       for Playback
+                            |
+                 Delays / Insufficient Data
+                            |
+                   Buffering and Stuttering
+
+
+                  LIVE STREAMING ARCHITECTURES
+                            |
+              Deliver Same Live Content to
+                     Multiple Viewers
+                            |
+       ┌────────────────────┼────────────────────┐
+       |                    |                    |
+    N-UNICAST              P2P              IP MULTICAST
+       |                    |                    |
+   Server Sends         Viewers Share       Server Sends
+   Separate Stream      Media Chunks         One Stream
+   to Each Viewer            |                    |
+       |                Peers Distribute     Routers Duplicate
+   Independent Copy       Content             Packets
+   for Each Viewer            |                    |
+       |                Reduces Server       Efficient for
+   High Server           Dependence           Large Broadcasts
+   Workload                  |                    |
+       |                LIMITATION                |
+   LIMITATION                 |               Requires Multicast
+       |                Depends on Peer      Enabled Routers
+   Server Bandwidth      Upload Bandwidth    and Network Support
+   Bottleneck            and Availability          |
+                            |                 Limited Global
+                            |                 Internet Support
+                            |
+                      COMPARISON
+                            |
+       ┌────────────────────┼────────────────────┐
+       |                    |                    |
+    N-UNICAST              P2P              IP MULTICAST
+       |                    |                    |
+   Distribution         Distribution         Distribution
+   by Server            by Peers             by Routers
+       |                    |                    |
+   High Server          Lower Server         Minimal Server
+   Workload             Workload             Workload
+                            |
+                      QUICK MEMORY
+                            |
+          N-UNICAST = Separate Streams
+          P2P = Viewers Share Data
+          MULTICAST = Routers Duplicate Packets
+
+
+                    ON-DEMAND STREAMING
+                            |
+               Watch Content Whenever Desired
+                            |
+                    Examples: Netflix / YouTube
+                            |
+                   INDEPENDENT PLAYBACK
+                            |
+       ┌────────────────────┼────────────────────┐
+       |                    |                    |
+      START                PAUSE                STOP
+       |                    |                    |
+   Start Video          Pause Video         Stop Playback
+                            |
+       ┌────────────────────┴────────────────────┐
+       |                                         |
+     RESUME                              REWIND / FAST-FORWARD
+       |                                         |
+   Continue Video                        Control Playback
+                            |
+                    WHY USES UNICAST?
+                            |
+               Different Users Watch Different
+                     Movie Timestamps
+                            |
+                Independent Playback Positions
+                            |
+                Each User Gets Separate Stream
+                            |
+                    UNICAST STREAMING
+                            |
+                     MAIN CHALLENGE
+                            |
+                 Millions of Separate Streams
+                            |
+                Can Overload Centralized Server
+
+
+                 CONTENT DELIVERY NETWORK (CDN)
+                            |
+                Distributed Network of Servers
+                            |
+               Stores Copies of Popular Content
+                      Near the Users
+                            |
+                      HOW CDN WORKS
+                            |
+                    ORIGINAL CONTENT
+                            |
+                     ORIGIN SERVER
+                            |
+                 Stores Original Content
+                            |
+                 Copies Popular Content
+                            |
+                    DISTRIBUTED EDGE
+                        SERVERS
+                            |
+                 Store Cached Content Near Users
+                            |
+                     USER REQUEST
+                            |
+                Nearby Edge Server Responds
+                            |
+                  Shorter Network Path
+                            |
+                       CDN BENEFITS
+                            |
+       ┌────────────────────┼────────────────────┐
+       |                    |                    |
+  LOCAL CACHING       REDUCED LATENCY      TRAFFIC OFFLOADING
+       |                    |                    |
+  Stores Popular       Reduces Data        Reduces Origin
+  Content Near Users   Travel Time         Server Workload
+                            |
+                     LESS CONGESTION
+                            |
+                 Less Dependence on Distant
+                     Network Links
+                            |
+                        EXAMPLE
+                            |
+                Pakistani Viewer Requests Video
+                            |
+                Nearby CDN Edge Server Delivers
+                            |
+                Instead of Distant Central Server
+
+
+                     ANYCAST ROUTING
+                            |
+              Multiple Distributed Servers
+                  Share the Same IP Address
+                            |
+                      HOW IT WORKS
+                            |
+               Multiple CDN Servers Use
+                    Same IP Address
+                            |
+                   User Sends Request
+                            |
+                  Request Goes to Shared IP
+                            |
+                 Internet Routing Selects
+                  an Appropriate Server
+                            |
+                 Based on Best Network Route
+                            |
+                SERVER BECOMES UNAVAILABLE
+                            |
+                Routing May Select Another
+                     Available Server
+                            |
+                       BENEFITS
+                            |
+       ┌────────────────────┼────────────────────┐
+       |                    |                    |
+   SUITABLE SERVER      REDUCED DELAY       FAULT TOLERANCE
+       |                    |                    |
+   Directs Request       Can Reduce          Alternative Routes
+   to Appropriate       Network Delay       to Available Servers
+   Server
+                            |
+                   IMPORTANT DISTINCTION
+                            |
+               Anycast Does NOT Always Select
+                  the Geographically Nearest
+                            |
+                  Uses Best Network Route
+
+
+                CDN vs ANYCAST vs STREAMING
+                            |
+       ┌────────────────────┼────────────────────┐
+       |                    |                    |
+    STREAMING               CDN               ANYCAST
+       |                    |                    |
+   Continuous Media    Distributed Content   Routing Technique
+   Delivery             Servers                  |
+       |                    |              Multiple Servers
+   Play While          Cache Near Users      Share One IP
+   Receiving                 |                    |
+       |                Reduce Latency       Select Suitable
+   Audio / Video        Reduce Server Load    Network Route
+
+
+                   IMPORTANT EXAM QUESTIONS
+                            |
+       ┌────────────────────┼────────────────────┐
+       |                    |                    |
+   Q1. What is          Q2. What is          Q3. Which sends
+   Multimedia           Buffering?          Separate Streams?
+   Streaming?                |                    |
+       |               Temporary Storage      N-UNICAST
+   Continuous          of Incoming Data
+   Audio / Video
+   Delivery
+                            |
+   ├── Q4. Which architecture shares media chunks?
+   |       |
+   |       P2P (Peer-to-Peer)
+   |
+   ├── Q5. Who duplicates packets in IP Multicast?
+   |       |
+   |       Network Routers
+   |
+   ├── Q6. Why is Multicast efficient?
+   |       |
+   |       One Stream + Router Packet Duplication
+   |
+   ├── Q7. Why does On-Demand use Unicast?
+   |       |
+   |       Different Playback Positions
+   |
+   ├── Q8. What is a CDN?
+   |       |
+   |       Distributed Servers Caching Content Near Users
+   |
+   ├── Q9. What is Anycast Routing?
+   |       |
+   |       Multiple Servers Share One IP Address
+   |
+   └── Q10. Difference Between CDN and Anycast?
+           |
+           CDN = Distributed Content Delivery
+           |
+           Anycast = Routing to Suitable Server
+
+
+                       QUICK REVISION
+                            |
+       ┌────────────────────┼────────────────────┐
+       |                    |                    |
+    STREAMING            BUFFERING             N-UNICAST
+       |                    |                    |
+   Play While          Temporary Storage     Separate Stream
+   Receiving           of Incoming Media      Per Viewer
+                            |
+       ┌────────────────────┼────────────────────┐
+       |                    |                    |
+      P2P                MULTICAST          ON-DEMAND
+       |                    |                    |
+   Peers Share          Routers Duplicate    Independent
+   Media Chunks         Packets               Playback
+                            |
+       ┌────────────────────┴────────────────────┐
+       |                                         |
+      CDN                                     ANYCAST
+       |                                         |
+   Content Near Users                    Same IP on Multiple
+   Edge Servers                          Distributed Servers
+                            |
+       ┌────────────────────┼────────────────────┐
+       |                    |                    |
+     JITTER               LATENCY             PACKET LOSS
+       |                    |                    |
+   Variation in         Delay in Data        Packets Fail to
+   Packet Arrival       Delivery             Reach Destination
+                            |
+                      IMPORTANT MCQs
+                            |
+                Who sends separate streams?
+                     N-UNICAST
+                            |
+                Who shares media chunks?
+                     P2P PEERS
+                            |
+                Who duplicates packets?
+                   MULTICAST ROUTERS
+                            |
+                What reduces server workload?
+                         CDN
+                            |
+                What uses the same IP?
+                        ANYCAST
+                            |
+                What stores incoming media?
+                         BUFFER
+                            |
+                What is packet arrival variation?
+                         JITTER
+                            |
+                What is data delivery delay?
+                         LATENCY
+
+
+                       CORE CONCEPT
+                            |
+                  INTERNET MULTIMEDIA
+                       STREAMING
+                            |
+                 Continuous Audio / Video
+                       Delivery
+                            |
+                 STREAMING ARCHITECTURES
+                            |
+                N-UNICAST / P2P / MULTICAST
+                            |
+                 Manage Distribution Workload
+                            |
+                       CDN + ANYCAST
+                            |
+                Improve Content Distribution
+                            |
+                EFFICIENT MEDIA DELIVERY
+                  AROUND THE WORLD
