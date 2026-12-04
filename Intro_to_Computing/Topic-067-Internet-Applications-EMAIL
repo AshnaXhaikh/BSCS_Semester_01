@@ -1,0 +1,59 @@
+                    ELECTRONIC MAIL (EMAIL)
+                              |
+                   One of the oldest Internet
+                     messaging applications
+                              |
+                    MESSAGING APPLICATIONS
+                              |
+          ┌──────────┬──────────┼──────────┐
+          |          |          |          |
+          IM       Browser    Tweets    Facebook
+                   Chatting              Wall
+
+
+                       EMAIL SYSTEM
+                            |
+                  Uses FOUR MAIN PROTOCOLS
+                            |
+       ┌────────────────────┼────────────────────┐
+       |                    |                    |
+      SMTP                 MIME                POP3 / IMAP
+       |                    |                    |
+  SEND EMAILS         HANDLE CONTENT          RECEIVE / ACCESS
+       |                    |                    |
+  Transfers email     Non-ASCII text       ┌─────┴─────┐
+  between servers     Images               |           |
+                      Documents           POP3        IMAP
+                      Attachments           |           |
+                                      DOWNLOAD     ACCESS & MANAGE
+                                      LOCALLY      ON SERVER
+                                          |           |
+                                      Local        Server
+                                      Machine      Storage
+                                                      |
+                                                Folders / Inbox
+
+
+                    COMPLETE EMAIL PROCESS
+                              |
+                         1. SENDER
+                      Writes an email
+                              |
+                         2. MIME
+                  Formats special content
+                    & attachments
+                              |
+                         3. SMTP
+                  Transfers outgoing email
+                              |
+                    4. RECIPIENT'S SERVER
+                     Receives & stores
+                              |
+                   5. EMAIL RETRIEVAL
+                              |
+                     ┌────────┴────────┐
+                     |                 |
+                    POP3              IMAP
+                     |                 |
+                Download email    Access/manage email
+                to local machine  on mail server
