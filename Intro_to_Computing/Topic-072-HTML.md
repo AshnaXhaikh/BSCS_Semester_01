@@ -1,4 +1,6 @@
+# 🧠 HTML — Mind Map
 
+```mermaid
 mindmap
   root((HTML - Hypertext Markup Language))
     Main Idea
@@ -39,19 +41,16 @@ mindmap
         Protected or encrypted
         Not exposed as plain text
     Basic HTML Document Structure
-      html
-        Opening tag <html>
-        Closing tag </html>
+      html tag
+        Opening and closing tags
         Wraps the entire HTML document
-      head
-        Opening tag <head>
-        Closing tag </head>
+      head tag
+        Opening and closing tags
         Contains metadata and page details
         Includes page title
         Not directly displayed in webpage content area
-      body
-        Opening tag <body>
-        Closing tag </body>
+      body tag
+        Opening and closing tags
         Contains actual webpage content
         Visible to users in browser
     Important Tag Concepts
@@ -59,3 +58,4 @@ mindmap
       Closing tag
         Contains forward slash /
       Matching opening and closing tags
+```
