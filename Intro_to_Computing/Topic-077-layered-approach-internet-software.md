@@ -1,114 +1,143 @@
 # CS101 Topic 077: Layered Approach to Internet Software
 
-Networking software provides the underlying infrastructure that enables independent software programs running on different host computers across a network to send and receive messages. To manage the immense technical complexity of global computer communications, Internet software is organized into a modular hierarchy known as a **layered approach**. Each layer in the hierarchy performs a specific set of tasks and relies on the layer directly below it as an abstract tool.
+## 1. What Is the Layered Approach?
 
----
+Internet communication involves many complex tasks. To manage this complexity, networking software is divided into **four specialized layers**.
 
-## 1. The Principle of Layered Abstraction
+- Each layer performs a specific task.
+- Each layer uses the services of the layer directly below it.
+- Each layer hides its internal details from the layer above.
+- Corresponding layers exist on both the sending and receiving computers.
 
-Rather than building a single monolithic software program to handle all aspects of network hardware, signal transmission, error checking, addressing, and user messaging, networking software divides communication into distinct functional layers. 
+This organization is called the **Layered Approach**.
 
-* **Abstraction and Complexity Management**: Each layer handles a specialized part of the communication pipeline while hiding its internal operational details from the layers above it.
-* **Symmetry Across Hosts**: Each software layer at the sending host (origin) corresponds to an equivalent software layer at the receiving host (destination). The sending layer prepares and passes data down the hierarchy, while the receiving layer unpacks and processes data up the hierarchy.
+## 2. Package Shipping Analogy
 
----
+Sending a gift internationally helps explain the layered approach:
 
-## 2. The Package Shipping Analogy
+1. **User:** Prepares the gift and writes the recipient's address.
+2. **Shipping Company:** Organizes and sorts packages for delivery.
+3. **Airline:** Transports shipping containers toward the destination.
+4. **Physical Transport:** Handles movement between nearby locations.
 
-To understand how software layers interact, consider the real-world analogy of sending a gift package from a sender in Lahore, Pakistan to a friend in Switzerland (or from the West Coast to the East Coast of the United States):
+Each level performs its own task without needing to understand every detail of the other levels.
 
-1. **User Level (Origin & Destination)**: You prepare the gift package, enclose a letter, and write your friend's postal address on the outside. At the destination, your friend receives, opens, and reads the package.
-2. **Shipping Company Level**: You take the parcel to a local shipping company (such as the U.S. Postal Service or a courier). The shipping company places your package along with many others into a standardized shipping container directed toward the destination region. At the destination city, the local shipping office receives the container, extracts your specific parcel, and delivers it to your friend's street address.
-3. **Airline / Transport Carrier Level**: The shipping company hands the heavy container over to an airline. The airline loads the container into an aircraft and flies it to the destination airport, potentially making intermediate stops and transferring the container between connecting flights along the way.
+## 3. Four Internet Software Layers
 
-In this three-tier real-world model, you do not need to know how the shipping company manages parcel sorting or how the airline navigates the aircraft. Each level uses the level below it as an abstract service. Internet software applies this exact hierarchical design using four software layers.
+The Internet uses the following four-layer hierarchy:
 
----
+### 1. Application Layer
 
-## 3. The Four Internet Software Layers
+**Purpose:** Prepares messages and identifies the destination.
 
-Internet software communication is governed by a four-layer hierarchy:
+- Contains user-facing programs and network utilities.
+- Uses human-readable or mnemonic addresses, such as domain names.
 
-```
-+-----------------------------------+
-|         Application Layer         |  <-- Prepares message & target address
-+-----------------------------------+
-|          Transport Layer          |  <-- Chops message into packets & assigns ports
-+-----------------------------------+
-|           Network Layer           |  <-- Handles routing & forwarding tables
-+-----------------------------------+
-|            Link Layer             |  <-- Transfers bits across physical media
-+-----------------------------------+
-```
+**Examples:**
+- HTTP — Web communication
+- SMTP — Email
+- FTP — File transfer
+- SSH — Remote login
 
-### Layer 1: Application Layer
-* **Role**: Consists of user-facing programs and network utility applications that initiate or receive network communication.
-* **Key Functions**: Formulates the message content from the perspective of the specific application and identifies the human-readable or mnemonic target address (such as a domain name).
-* **Examples**: Web browsers and web servers (HTTP), email clients and mail servers (SMTP), file transfer utilities (FTP), and remote login terminals (SSH).
+### 2. Transport Layer
 
-### Layer 2: Transport Layer
-* **Role**: Accepts high-level messages from the Application Layer and formats them for reliable or efficient transmission across the Internet.
-* **Key Functions**:
-  * **Packetization**: Chops long messages into smaller units called **packets** or **segments**. This prevents long single transmissions from blocking traffic at intermediate network routers.
-  * **Sequence Numbering**: Assigns sequence numbers to packets so the receiving Transport Layer can reassemble them in exact order.
-  * **Port Assignment**: Appends unique **port numbers** (e.g., Port 80 for HTTP, Port 25 for SMTP) to ensure the message reaches the correct application on the destination machine.
-* **Protocols**: Transmission Control Protocol (TCP) for reliable, connection-oriented delivery, or User Datagram Protocol (UDP) for low-latency, connectionless delivery.
+**Purpose:** Organizes data for transmission between applications.
 
-### Layer 3: Network Layer
-* **Role**: Directs individual packets through the maze of interconnected networks toward their final IP address destination.
-* **Key Functions**:
-  * **Forwarding & Routing**: Maintains a **forwarding table** to determine the optimal direction or next-hop router for each packet.
-  * **Hop Count / Time to Live (TTL)**: Attaches a hop count limit (typically initialized to 64) to each packet, decrementing it by 1 at every router to prevent corrupted packets from circulating indefinitely.
-* **Protocol**: Internet Protocol (IP), including IPv4 (32-bit addresses) and IPv6 (128-bit addresses).
+**Main functions:**
+- **Packetization:** Divides large messages into smaller packets or segments.
+- **Sequence Numbers:** Help the receiver reassemble packets in the correct order.
+- **Port Numbers:** Identify the intended application on the destination computer.
 
-### Layer 4: Link Layer
-* **Role**: Handles the actual physical or wireless transmission of packet bits over the specific local network medium.
-* **Key Functions**: Controls access to the physical communication channel and transfers packets between neighboring machines on the same local network link.
-* **Protocols & Standards**: **CSMA/CD** (Carrier Sense, Multiple Access with Collision Detection) for wired Ethernet bus networks; **CSMA/CA** (Carrier Sense, Multiple Access with Collision Avoidance) for wireless WiFi star networks.
+**Protocols:**
+- **TCP:** Reliable, connection-oriented communication.
+- **UDP:** Connectionless communication, often used when low latency is important.
 
----
+**Examples of ports:**
+- Port 80 — HTTP
+- Port 25 — SMTP
 
-## 4. Data Traversal and Intermediate Routing
+### 3. Network Layer
 
-When a message is sent across the Internet:
+**Purpose:** Directs packets toward their destination across interconnected networks.
 
-1. **At the Origin Host**:
-   * The **Application Layer** prepares the message and target address.
-   * The **Transport Layer** chops the message into numbered packets and appends the target port number.
-   * The **Network Layer** attaches the destination IP address, consults its forwarding table, and determines the initial departure direction.
-   * The **Link Layer** transmits the packet bits across the physical or wireless medium.
+**Main functions:**
+- Uses destination IP addresses.
+- Determines the next direction using a **forwarding table**.
+- Handles routing and forwarding.
+- Uses **TTL (Time to Live)** or hop count to prevent packets from circulating indefinitely.
 
-2. **At Intermediate Stops (Routers)**:
-   * **Routers operate exclusively at Layers 3 and 4** (Network and Link Layers). They do not run Transport or Application layers.
-   * The router's **Link Layer** receives incoming signal bits from the physical link and hands the packet up to its **Network Layer**.
-   * The **Network Layer** inspects the packet's destination IP address, decrements its hop count, consults its forwarding table, and determines the next outgoing direction.
-   * The Network Layer returns the packet to the **Link Layer**, which transmits it to the next router or gateway.
+At each router, the hop count decreases by 1.
 
-3. **At the Final Destination Host**:
-   * The **Link Layer** receives the incoming transmission.
-   * The **Network Layer** verifies that the packet has arrived at its final IP address and hands it up to the Transport Layer.
-   * The **Transport Layer** collects incoming packets, uses sequence numbers to reassemble the original message, and delivers the message to the designated application at its target port number.
+**Protocol:** Internet Protocol (IP)
+- IPv4 — 32-bit addresses
+- IPv6 — 128-bit addresses
 
----
+### 4. Link Layer
 
-## 5. Summary Matrix of Internet Layers
+**Purpose:** Transfers data over a local physical or wireless network connection.
 
-| Layer Name | Primary Purpose | Key Protocol / Standard Examples | Units Handled |
-| :--- | :--- | :--- | :--- |
-| **Application Layer** | User applications and network utilities | HTTP, SMTP, FTP, SSH | Messages / Data Streams |
-| **Transport Layer** | Packetization, port targeting, reassembly | TCP, UDP | Packets / Segments |
-| **Network Layer** | Path determination, IP routing, forwarding | IP (IPv4, IPv6) | Datagrams / IP Packets |
-| **Link Layer** | Physical/wireless transmission over local medium | Ethernet (CSMA/CD), WiFi (CSMA/CA) | Frames / Bit Streams |
+- Handles communication between neighboring machines on the same network link.
+- Controls access to the communication medium.
 
----
+**Examples:**
+- Ethernet — CSMA/CD (Carrier Sense, Multiple Access with Collision Detection).
+- Wi-Fi — CSMA/CA (Carrier Sense, Multiple Access with Collision Avoidance).
 
-## 6. Self-Check Review Questions
+## 4. How Data Travels Through the Layers
 
-1. **Why does the Transport Layer divide large messages into small packets?**
-   * *Answer*: To prevent a single long transmission from monopolizing communication paths and clogging intermediate routers, allowing multiple messages to interweave efficiently.
-2. **Which software layers are present on intermediate Internet routers?**
-   * *Answer*: Only the Link Layer and Network Layer (the bottom two layers of the 4-layer TCP/IP stack). Routers do not process Transport or Application layer data.
-3. **What is the purpose of sequence numbers added by the Transport Layer?**
-   * *Answer*: Sequence numbers allow the receiving Transport Layer to reassemble packets in their correct original order, even if individual packets took different routes through the network.
-4. **How does the Transport Layer direct an incoming message to the correct application on the target computer?**
-   * *Answer*: By using unique port numbers (e.g., Port 80 for web traffic, Port 25 for email).
+### At the Sending Computer (Origin)
+
+1. **Application:** Prepares the message and destination address.
+2. **Transport:** Divides the message into packets, adds sequence and port numbers.
+3. **Network:** Adds the destination IP address and determines the next direction.
+4. **Link:** Transmits the data over the local network.
+
+### At Intermediate Routers
+
+According to the lecture, routers use the **Network Layer and Link Layer**.
+
+1. Link Layer receives incoming data.
+2. Network Layer checks the destination IP address.
+3. TTL decreases by 1.
+4. Forwarding table determines the next direction.
+5. Link Layer sends the packet to the next router.
+
+### At the Receiving Computer (Destination)
+
+1. **Link:** Receives the transmission.
+2. **Network:** Checks the destination IP address.
+3. **Transport:** Reassembles packets using sequence numbers and identifies the application using port numbers.
+4. **Application:** Receives and processes the original message.
+
+## 5. Layer Comparison
+
+| Layer | Main Responsibility | Examples / Key Terms |
+|---|---|---|
+| Application | Prepares messages | HTTP, SMTP, FTP, SSH |
+| Transport | Packetization and reassembly | TCP, UDP, Ports |
+| Network | Routing and forwarding | IP, TTL, Forwarding Table |
+| Link | Local data transmission | Ethernet, Wi-Fi |
+
+## 6. Important Exam Concepts
+
+| Question | Answer |
+|---|---|
+| Why are messages divided into packets? | To allow efficient sharing of network paths and avoid long transmissions monopolizing them. |
+| Which layer assigns sequence numbers? | Transport Layer |
+| Which layer uses port numbers? | Transport Layer |
+| Which layer uses IP addresses? | Network Layer |
+| Which layer maintains forwarding tables? | Network Layer |
+| Which layer decreases TTL? | Network Layer |
+| Which layers operate in intermediate routers according to the lecture? | Network and Link |
+| Which protocol provides reliable, connection-oriented delivery? | TCP |
+| Which protocol is connectionless? | UDP |
+| Which layer handles physical/wireless transmission? | Link Layer |
+
+## Quick Revision
+
+- **Application:** What message should be sent?
+- **Transport:** How should data be divided and delivered to the correct application?
+- **Network:** Where should the packet go?
+- **Link:** How should data travel across the local connection?
+
+**Remember the order:** Application → Transport → Network → Link.
