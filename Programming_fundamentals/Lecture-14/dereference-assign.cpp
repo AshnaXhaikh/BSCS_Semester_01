@@ -1,6 +1,8 @@
 #include <iostream>
 using namespace std;
 
+// Key concept: Modifying *ptr modifies the original variable when the pointer points to that variable.
+    
 int main() {
     int y = 20;
     int *p = &y;
