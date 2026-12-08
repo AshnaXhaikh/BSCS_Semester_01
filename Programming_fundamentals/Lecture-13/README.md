@@ -134,25 +134,25 @@ For a square matrix, an element at position `A[row][col]` moves to `A[col][row]`
 
 Original matrix:
 
-\[
+$$
 A =
 \begin{pmatrix}
 1 & 2 & 3 \\
 4 & 5 & 6 \\
 7 & 8 & 9
 \end{pmatrix}
-\]
+$$
 
 Transposed matrix:
 
-\[
+$$
 A^T =
 \begin{pmatrix}
 1 & 4 & 7 \\
 2 & 5 & 8 \\
 3 & 6 & 9
 \end{pmatrix}
-\]
+$$
 
 ### 3.2 Main Diagonal Elements
 
@@ -166,9 +166,9 @@ These elements remain unchanged during transposition because swapping an element
 
 Mathematically:
 
-\[
+$$
 A[row][row] = A[row][row]
-\]
+$$
 
 ### 3.3 The Double-Swap Pitfall
 
@@ -244,4 +244,222 @@ int main() {
     // In-place transposition
     for (int row = 0; row < SIZE; row++) {
         for (int col = row + 1; col < SIZE; col++) {
-            int
+            int temp = matrix[row][col];
+            matrix[row][col] = matrix[col][row];
+            matrix[col][row] = temp;
+        }
+    }
+
+    cout << "\n--- Transposed Matrix ---" << endl;
+    displayMatrix(matrix, SIZE);
+
+    return 0;
+}
+
+// Function definition
+void displayMatrix(const int mat[SIZE][SIZE], int size) {
+    for (int r = 0; r < size; r++) {
+        for (int c = 0; c < size; c++) {
+            cout << mat[r][c] << "\t";
+        }
+        cout << endl;
+    }
+}
+```
+
+---
+
+## 4. Concept 3: Case Study — Payroll System and Tax Bracket Anomaly
+
+In Lecture 13, Instructor Ravi Malik demonstrates a software development case study using the course's **Design Recipe**.
+
+### 4.1 The Design Recipe
+
+The four steps are:
+
+1. Analyze the problem and state requirements.
+2. Formulate concrete examples and identify anomalies.
+3. Determine data structures and modular functions.
+4. Implement the code and test edge cases.
+
+### 4.2 Business Problem and Tax Anomaly
+
+A company calculates employees' take-home pay based on progressive income tax brackets.
+
+However, abrupt increases in tax rates can create a financial anomaly: an employee earning slightly more gross salary may receive less net take-home salary than an employee earning less.
+
+### 4.3 Tax Bracket Schedule
+
+| Bracket | Gross Salary Range | Tax Rate |
+|:---:|:---:|:---:|
+| 1 | $0–$5,000 | 0% |
+| 2 | $5,001–$10,000 | 5% |
+| 3 | $10,001–$20,000 | 10% |
+| 4 | Above $20,000 | 15% |
+
+### 4.4 Concrete Anomaly Example
+
+**Employee A**
+
+- Gross salary: $10,000
+- Tax rate: 5%
+- Tax amount: $500
+- Net salary: $9,500
+
+**Employee B**
+
+- Gross salary: $10,001
+- Tax rate: 10%
+- Tax amount: $1,000.10
+- Net salary: $9,000.90
+
+**Result:** Employee B earns $1 more in gross salary but takes home $499.10 less than Employee A.
+
+### 4.5 Data Structure Architecture
+
+Two primary data structures are used to model this problem.
+
+#### 1. Two-Dimensional Salary Array
+
+```cpp
+double salaries[MAX_EMPLOYEES][2];
+```
+
+| Column | Stored Information |
+|:---:|---|
+| `0` | Gross salary |
+| `1` | Net take-home salary |
+
+For example:
+
+- `salaries[i][0]` stores the gross salary of employee `i`.
+- `salaries[i][1]` stores the net salary of employee `i`.
+
+#### 2. One-Dimensional Flag Array
+
+```cpp
+int isUnlucky[MAX_EMPLOYEES] = {0};
+```
+
+- Initially, every element is `0`, indicating normal status.
+- An element is set to `1` if the corresponding employee is identified as unlucky.
+- An employee is considered unlucky when they have a higher gross salary but a lower net salary than another employee.
+
+### 4.6 Complete Modular C++ Program
+
+```cpp
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+const int MAX_EMPLOYEES = 100;
+const int SALARY_COLS = 2;
+
+// Function prototypes
+void inputSalaries(double salaries[][SALARY_COLS], int numEmployees);
+
+void calculateNetSalaries(
+    double salaries[][SALARY_COLS],
+    int numEmployees
+);
+
+void identifyUnluckyEmployees(
+    const double salaries[][SALARY_COLS],
+    int isUnlucky[],
+    int numEmployees
+);
+
+void displayReport(
+    const double salaries[][SALARY_COLS],
+    const int isUnlucky[],
+    int numEmployees
+);
+
+int main() {
+    int numEmployees;
+
+    double salaries[MAX_EMPLOYEES][SALARY_COLS];
+    int isUnlucky[MAX_EMPLOYEES] = {0};
+
+    cout << "Enter number of employees to process (Max 100): ";
+    cin >> numEmployees;
+
+    if (numEmployees <= 0 || numEmployees > MAX_EMPLOYEES) {
+        cout << "Invalid number of employees!" << endl;
+        return 1;
+    }
+
+    // Step-by-step modular pipeline
+    inputSalaries(salaries, numEmployees);
+
+    calculateNetSalaries(salaries, numEmployees);
+
+    identifyUnluckyEmployees(
+        salaries,
+        isUnlucky,
+        numEmployees
+    );
+
+    displayReport(salaries, isUnlucky, numEmployees);
+
+    return 0;
+}
+
+// 1. Input function
+void inputSalaries(
+    double salaries[][SALARY_COLS],
+    int numEmployees
+) {
+    cout << "\n--- Enter Gross Salaries ---" << endl;
+
+    for (int i = 0; i < numEmployees; i++) {
+        cout << "Employee #" << (i + 1) << " Gross Salary: $";
+        cin >> salaries[i][0];
+    }
+}
+
+// 2. Tax calculation function
+void calculateNetSalaries(
+    double salaries[][SALARY_COLS],
+    int numEmployees
+) {
+    for (int i = 0; i < numEmployees; i++) {
+        double gross = salaries[i][0];
+        double taxRate = 0.0;
+
+        if (gross > 20000) {
+            taxRate = 0.15;
+        }
+        else if (gross > 10000) {
+            taxRate = 0.10;
+        }
+        else if (gross > 5000) {
+            taxRate = 0.05;
+        }
+        else {
+            taxRate = 0.00;
+        }
+
+        double taxAmount = gross * taxRate;
+
+        // Store net salary in Column 1
+        salaries[i][1] = gross - taxAmount;
+    }
+}
+
+// 3. Anomaly identification function
+void identifyUnluckyEmployees(
+    const double salaries[][SALARY_COLS],
+    int isUnlucky[],
+    int numEmployees
+) {
+    for (int i = 0; i < numEmployees; i++) {
+        for (int j = 0; j < numEmployees; j++) {
+
+            // Employee i has higher gross salary
+            // but lower net salary than employee j
+            if (
+                salaries[i][0] > salaries[j][0] &&
+                salaries[i][1] < salaries[j][1]
+            ) {
+               
