@@ -104,7 +104,7 @@ mindmap
     High-level
       Easier operations
       Python for / while
-      print()
+      "print()"
       Hides low-level details
 ```
 
