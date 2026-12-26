@@ -1,26 +1,26 @@
 #include <iostream>
-
 using namespace std;
 
-int main(void) {
+int main() {
+    int matrix[10][10] = { };
 
-	int matrix[10][10] = { };
+    // 1. Fill using pointer arithmetic
+    for (int r = 0; r < 10; r++) {
+        for (int c = 0; c < 10; c++) {
+            *(*(matrix + r) + c) = (r + 1) * (c + 1);
+        }
+    }
 
-	// Insert your code here
-	for (int r = 0; r < 10; r++){
-		for(int c = 0; c < 10; c++){
-			cout.width(4);
-			*(*(matrix + r) + c) = (r+1)*(c+1); 
-		}
-	}
-	for(int i = 0; i < 10; i++) {
-		for(int j = 0; j < 10; j++) {
-			cout.width(4);
-			cout << matrix[i][j];
-		}
-		cout << endl;
-	}
-	return 0;
+    // 2. Print with width(4) right before each value
+    for (int r = 0; r < 10; r++) {
+        for (int c = 0; c < 10; c++) {
+            cout.width(4);
+            cout << *(*(matrix + r) + c);
+        }
+        cout << '\n';
+    }
+
+    return 0;
 }
 ============== OUTPUT ====================
 //   1   2   3   4   5   6   7   8   9  10
