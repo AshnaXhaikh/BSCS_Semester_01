@@ -1,5 +1,3 @@
-**Suggested filename:** `matrix_pointer_dry_run.md`
-
 ```markdown
 # 10x10 Matrix Multiplication Table — Pointer Arithmetic Dry Run
 
@@ -92,9 +90,5 @@ for (int r = 0; r < 10; r++) {
     }
     cout << '\n';
 }
-
-```
-
-```
 
 ```
