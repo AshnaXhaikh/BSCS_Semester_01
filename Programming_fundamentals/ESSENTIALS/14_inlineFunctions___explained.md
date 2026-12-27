@@ -171,7 +171,6 @@ Prologue
 
 Stack cleanup
 
-Correct!
 
 **2. What is the main purpose of the stack in this explanation?**
 
@@ -181,7 +180,6 @@ Store the entire program permanently
 
 Print function output
 
-Correct!
 
 **3. What is the main disadvantage of inlining?**
 
@@ -191,7 +189,7 @@ Potentially larger code size
 
 Functions cannot return values
 
-Correct!
+
 
 **4. Does \`inline\` guarantee that a function will be inlined?**
 
@@ -199,10 +197,12 @@ Yes
 
 No
 
-Correct!
+
 
 Check answers
+1. Prologue executes before the function body.
+2. Stack stores temporary function information
+3. One of the disadvantages of inlining is larger code size. 
+4. No, Inline keyword just suggests inlining, final decision is made by the compiler. 
 
-**Your score: 4/4**
-
-**My advice:** Give special attention to the difference between ordinary function invocation and function inlining, and the trade-off between execution overhead and code size. Those are the central ideas of Module 3.6.
+**Overhead** means extra work a computer performs beyond the main task, such as preparing a function call, transferring control, and cleaning up afterward. It consumes additional time and resources.
