@@ -1,0 +1,270 @@
+Let's learn this step by step. This topic is an extension of the `compare()` function you learned in **4.2 — Strings**.
+
+Previously, you compared two complete strings. Now, C++ lets you compare **only selected parts of strings**.
+
+# **1. Quick revision:&#x20;**`compare()`
+
+Remember:
+
+```cpp
+string A = "Apple";
+string B = "Banana";
+
+cout << A.compare(B);
+```
+
+`compare()` returns:
+
+| Result          | Meaning                 |
+| --------------- | ----------------------- |
+| `0`             | Both strings are equal  |
+| Negative number | First string is smaller |
+| Positive number | First string is greater |
+
+Important: the exact negative or positive number is not guaranteed. Only its sign matters.
+
+# **2. First variant: Compare a substring with another complete string**
+
+Syntax:
+
+```cpp
+S.compare(substr_start, substr_length, other_string);
+```
+
+Let's understand each part:
+
+- `S` = original string.
+- `substr_start` = position where the substring begins.
+- `substr_length` = number of characters to take.
+- `other_string` = complete string to compare against.
+
+### **Example**
+
+```cpp
+string S = "ABC";
+
+cout << S.compare(1, 1, "B");
+```
+
+Let's break it down:
+
+**Original string:&#x20;**`"ABC"`
+
+**A**
+
+0
+
+**B**
+
+1
+
+**C**
+
+2
+
+Start at position 1, take 1 character → "B"
+
+**Now compare:**
+
+# **"B"**
+
+**vs**
+
+# **"B"**
+
+Result: 0 (equal)
+
+Why zero? Because the selected substring `"B"` is equal to the complete other string `"B"`.
+
+# **3. Second variant: Compare substrings of two strings**
+
+Now things get slightly more interesting!
+
+Syntax:
+
+```cpp
+S.compare(
+    substr_start,
+    substr_length,
+    other_string,
+    other_substr_start,
+    other_substr_length
+);
+```
+
+It compares a selected substring of the first string with a selected substring of the second string.
+
+Let's understand the parameters:
+
+| Parameter             | Meaning                                |
+| --------------------- | -------------------------------------- |
+| `substr_start`        | Starting position in first string      |
+| `substr_length`       | Characters selected from first string  |
+| `other_string`        | Second string                          |
+| `other_substr_start`  | Starting position in second string     |
+| `other_substr_length` | Characters selected from second string |
+
+### **Example**
+
+```cpp
+string S = "ABC";
+
+cout << S.compare(1, 1, "ABC", 1, 1);
+```
+
+First string:
+
+```cpp
+S.compare(1, 1, ...)
+```
+
+Starting at position 1, take 1 character:
+
+`"ABC"` → `"B"`
+
+Second string:
+
+```cpp
+..., "ABC", 1, 1
+```
+
+Starting at position 1, take 1 character:
+
+`"ABC"` → `"B"`
+
+Comparison:
+
+```plaintext
+"B" compared with "B"
+```
+
+Result: `0`.
+
+# **4. Now solve the main program!**
+
+Here is the challenge from Cisco:
+
+```cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main(void) {
+    string S = "ABC";
+
+    cout << S.compare(1, 1, "BC")
+            + S.compare(2, 1, S, 2, 2)
+            << endl;
+
+    return 0;
+}
+```
+
+We need to calculate two comparisons and then add their results.
+
+## **First comparison**
+
+```cpp
+S.compare(1, 1, "BC")
+```
+
+Original string:
+
+```plaintext
+A B C
+0 1 2
+```
+
+Start at position `1`, take `1` character.
+
+Resulting substring:
+
+```plaintext
+"B"
+```
+
+Now compare:
+
+```plaintext
+"B" compared with "BC"
+```
+
+The first character is equal, but `"B"` is shorter than `"BC"`.
+
+Therefore:
+
+First comparison = -1
+
+## **Second comparison**
+
+```cpp
+S.compare(2, 1, S, 2, 2)
+```
+
+Let's separate the two sides.
+
+**First side:**
+
+```cpp
+S.compare(2, 1, ...)
+```
+
+`S = "ABC"`
+
+Start at position 2, take 1 character:
+
+```plaintext
+"C"
+```
+
+**Second side:**
+
+```cpp
+..., S, 2, 2
+```
+
+Again, `S = "ABC"`.
+
+Start at position 2, take 2 characters.
+
+But remember, the string only has one character remaining from position 2!
+
+```plaintext
+"C"
+```
+
+So we compare:
+
+```plaintext
+"C" compared with "C"
+```
+
+Second comparison = 0
+
+## **Final calculation**
+
+The program adds both comparison results:
+
+\\[ -1+0=\boxed{-1} \\]
+
+FINAL OUTPUT
+
+# **-1**
+
+# **5. The most important concepts to remember**
+
+| Function                                 | What it compares                          |
+| ---------------------------------------- | ----------------------------------------- |
+| `S.compare(other)`                       | Two complete strings                      |
+| `S.compare(pos, len, other)`             | A substring of S vs complete other string |
+| `S.compare(pos, len, other, pos2, len2)` | A substring of S vs a substring of other  |
+
+**Remember these three rules:**
+
+1. Positions start from `0`.
+2. Length tells how many characters to select.
+3. If fewer characters remain than the requested length, the substring uses the remaining characters.
+
+# **6. Test yourself!**
+
+Try these without looking at the explanation above.
