@@ -37,24 +37,27 @@ These functions convert character casing and return the result as an `int` (ASCI
 #include <cctype>
 #include <string>
 
+using namespace std;
+
 int main() {
-    std::string text = "Hello, C++ 20!";
+    string text = "Hello, C++ 20!";
 
     for (char ch : text) {
         // Always cast char to unsigned char to prevent undefined behavior with negative char values
         unsigned char uch = static_cast<unsigned char>(ch);
 
-        if (std::isalpha(uch)) {
-            std::cout << static_cast<char>(std::toupper(uch));
-        } else if (std::isdigit(uch)) {
-            std::cout << '[' << ch << ']';
-        } else if (std::isspace(uch)) {
-            std::cout << '_';
+        if (isalpha(uch)) {
+            cout << static_cast<char>(toupper(uch));
+        } else if (isdigit(uch)) {
+            cout << '[' << ch << ']';
+        } else if (isspace(uch)) {
+            cout << '_';
         }
     }
     // Output: HELLO_C_[2][0]
     return 0;
 }
+
 ```
 
 - **Avoid Undefined Behavior**: On systems where `char` is signed, passing negative values (such as accented or non-ASCII characters) directly into `<cctype>` functions causes undefined behavior. Always cast to `unsigned char` first (`static_cast<unsigned char>(ch)`).
