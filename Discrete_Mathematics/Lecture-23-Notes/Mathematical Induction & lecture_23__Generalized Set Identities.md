@@ -1,759 +1,328 @@
-# MTH202 Lecture 23 — Mathematical Induction & Generalized Set Identities
+# MTH202 Lecture 23: Mathematical Induction & Generalized Set Identities
 
-## 1. Mathematical Induction
+Understanding proof techniques is essential for discrete mathematics and computer science. **Mathematical Induction** is one of the most powerful and frequently tested proof techniques in MTH202. It allows us to prove that a propositional statement $P(n)$ is true for **all positive integers** $n$ (or all integers $n \ge n_0$) without having to test infinitely many cases individually.
 
-Mathematical induction is a method used to prove that a statement is true for every integer \(n\) from a starting value onward.
-
-### Domino Analogy
-
-Imagine a row of dominoes:
-
-- **Base step:** Push the first domino.
-- **Inductive step:** Prove that whenever one domino falls, the next domino also falls.
-- **Conclusion:** All dominoes will fall.
-
-Mathematical induction works in the same way.
-
-### Principle of Mathematical Induction (PMI)
-
-Suppose we want to prove a statement \(P(n)\) for every integer \(n \geq n_0\).
-
-We must prove:
-
-1. **Basis step:** \(P(n_0)\) is true.
-2. **Inductive step:** If \(P(k)\) is true, then \(P(k+1)\) is also true.
-
-Therefore, \(P(n)\) is true for every integer \(n \geq n_0\).
-
-In symbols:
-
-\[
-[P(n_0)\land \forall k\geq n_0(P(k)\Rightarrow P(k+1))]
-\Rightarrow \forall n\geq n_0P(n)
-\]
+> [!NOTE]
+> This study guide breaks down the core concepts, provides a formal template for Virtual University exam answers, walks through all solved lecture exercises step by step, demonstrates advanced set theory applications, and concludes with a targeted exam practice set.
 
 ---
 
-## 2. Four Steps of an Induction Proof
-
-Use this structure whenever solving an induction question.
-
-### Step 1: State the proposition
-
-Write the statement \(P(n)\) that you want to prove.
-
-### Step 2: Basis Step
-
-Put the starting value of \(n\) into the statement and verify that both sides are equal.
-
-### Step 3: Inductive Hypothesis
-
-Assume the statement is true for \(n=k\).
-
-This assumption is called the **Inductive Hypothesis (IH)**.
-
-### Step 4: Inductive Step
-
-Using the assumption \(P(k)\), prove that \(P(k+1)\) is true.
-
-**Remember:**
-
-- \(P(k)\) = what we assume is true.
-- \(P(k+1)\) = what we must prove.
-- LHS = Left-Hand Side.
-- RHS = Right-Hand Side.
+## Table of Contents
+- [1. Conceptual Foundations of Mathematical Induction](#1-conceptual-foundations-of-mathematical-induction)
+- [2. Standard VU Exam Proof Blueprint & Writing Template](#2-standard-vu-exam-proof-blueprint--writing-template)
+- [3. Fully Solved Lecture Problems (Step-by-Step)](#3-fully-solved-lecture-problems-step-by-step)
+- [4. Generalization of Set Identities (De Morgan's Law for n Sets)](#4-generalization-of-set-identities-de-morgans-law-for-n-sets)
+- [5. High-Probability Exam Practice Questions & Solutions](#5-high-probability-exam-practice-questions--solutions)
 
 ---
 
-## 3. Example 1: Sum of First n Positive Integers
+## 1. Conceptual Foundations of Mathematical Induction
 
-Prove:
+### What is Mathematical Induction?
+Mathematical induction is an inference rule used to prove statements of the form:
 
-\[
-1+2+3+\cdots+n=\frac{n(n+1)}{2}
-\]
+$$\forall n \ge n_0, \, P(n)$$
 
-### Step 1: Proposition
+where $P(n)$ is a **propositional function** depending on an integer variable $n$, and $n_0$ is a fixed starting integer (usually $1$ or $0$).
 
-\[
-P(n): 1+2+\cdots+n=\frac{n(n+1)}{2}
-\]
+### The Domino Effect Analogy
+Imagine an infinite line of standing dominoes labeled $1, 2, 3, \dots, n, \dots$:
+1. **Pushing the First Domino (Basis Step):** You physically knock over domino $1$.
+2. **The Chain Reaction (Inductive Step):** You ensure that whenever domino $k$ falls, it is positioned close enough to guarantee that domino $k+1$ will also fall.
 
-### Step 2: Basis Step
-
-Put \(n=1\):
-
-LHS:
-
-\[
-1
-\]
-
-RHS:
-
-\[
-\frac{1(1+1)}{2}=\frac{2}{2}=1
-\]
-
-Both sides are equal. Therefore, the basis step is true.
-
-### Step 3: Inductive Hypothesis
-
-Assume the formula is true for \(n=k\):
-
-\[
-1+2+\cdots+k=\frac{k(k+1)}{2}
-\]
-
-### Step 4: Inductive Step
-
-We need to prove the formula for \(n=k+1\):
-
-\[
-1+2+\cdots+k+(k+1)
-=\frac{(k+1)(k+2)}{2}
-\]
-
-Using the inductive hypothesis:
-
-\[
-=\frac{k(k+1)}{2}+(k+1)
-\]
-
-Take the common denominator:
-
-\[
-=\frac{k(k+1)+2(k+1)}{2}
-\]
-
-Take \((k+1)\) common:
-
-\[
-=\frac{(k+1)(k+2)}{2}
-\]
-
-This is exactly what we needed to prove.
-
-Therefore, the formula is true for every positive integer \(n\).
+If both conditions are met, **every single domino in the infinite line will fall**.
 
 ---
 
-## 4. Example 2: Geometric Series
+### The Principle of Mathematical Induction (PMI)
+Formally, the Principle of Mathematical Induction is stated as:
 
-Prove:
+$$\Big[ P(n_0) \;\land\; \forall k \ge n_0 \, \big(P(k) \implies P(k+1)\big) \Big] \implies \forall n \ge n_0 \, P(n)$$
 
-\[
-1+2+2^2+\cdots+2^n=2^{n+1}-1
-\]
+To complete a proof by mathematical induction, you must perform exactly **two steps**:
 
-### Step 1: Basis Step
-
-The starting value is \(n=0\).
-
-LHS:
-
-\[
-1
-\]
-
-RHS:
-
-\[
-2^{0+1}-1=2-1=1
-\]
-
-Both sides are equal.
-
-### Step 2: Inductive Hypothesis
-
-Assume:
-
-\[
-1+2+2^2+\cdots+2^k=2^{k+1}-1
-\]
-
-### Step 3: Inductive Step
-
-We need to prove:
-
-\[
-1+2+\cdots+2^k+2^{k+1}
-=2^{k+2}-1
-\]
-
-Using the hypothesis:
-
-\[
-=(2^{k+1}-1)+2^{k+1}
-\]
-
-Combine like terms:
-
-\[
-=2(2^{k+1})-1
-\]
-
-Using exponent rules:
-
-\[
-=2^{k+2}-1
-\]
-
-Hence, the statement is true for every integer \(n\geq0\).
+| Step | Formal Name | Goal / Task |
+| :--- | :--- | :--- |
+| **Step 1** | **Basis Step (Base Case)** | Prove that the proposition $P(n_0)$ is true for the starting integer $n_0$ (typically $n_0 = 1$ or $n_0 = 0$). |
+| **Step 2** | **Inductive Step** | Assume that $P(k)$ is true for an arbitrary integer $k \ge n_0$ (**Inductive Hypothesis**), and use this assumption to prove that $P(k+1)$ is true. |
 
 ---
 
-## 5. Example 3: Sum of Squares
+## 2. Standard VU Exam Proof Blueprint & Writing Template
 
-Prove:
+> [!IMPORTANT]
+> In Virtual University exams, structured presentation is critical for receiving maximum marks. Always follow this standardized 4-part proof template.
 
-\[
-1^2+2^2+\cdots+n^2
-=\frac{n(n+1)(2n+1)}{6}
-\]
-
-### Step 1: Basis Step
-
-Put \(n=1\):
-
-LHS:
-
-\[
-1^2=1
-\]
-
-RHS:
-
-\[
-\frac{1(2)(3)}{6}=1
-\]
-
-The basis step is true.
-
-### Step 2: Inductive Hypothesis
-
-Assume:
-
-\[
-1^2+2^2+\cdots+k^2
-=\frac{k(k+1)(2k+1)}{6}
-\]
-
-### Step 3: Inductive Step
-
-We need to prove:
-
-\[
-1^2+\cdots+k^2+(k+1)^2
-=\frac{(k+1)(k+2)(2k+3)}{6}
-\]
-
-Using the hypothesis:
-
-\[
-=\frac{k(k+1)(2k+1)}{6}+(k+1)^2
-\]
-
-Take the common denominator:
-
-\[
-=\frac{k(k+1)(2k+1)+6(k+1)^2}{6}
-\]
-
-Take \((k+1)\) common:
-
-\[
-=\frac{(k+1)[k(2k+1)+6(k+1)]}{6}
-\]
-
-Expand inside the bracket:
-
-\[
-=\frac{(k+1)(2k^2+7k+6)}{6}
-\]
-
-Factorize:
-
-\[
-2k^2+7k+6=(k+2)(2k+3)
-\]
-
-Therefore:
-
-\[
-=\frac{(k+1)(k+2)(2k+3)}{6}
-\]
-
-This is the required expression. Hence, the statement is true.
+### Exam Proof Template
+1. **Define the Proposition:** State clearly: *"Let $P(n)$ be the proposition that..."*
+2. **Basis Step:** Show $\text{LHS} = \text{RHS}$ for $n = n_0$. Conclude: *"Thus, $P(n_0)$ is true."*
+3. **Inductive Hypothesis:** Write: *"Assume that $P(k)$ is true for some arbitrary integer $k \ge n_0$, i.e., [write equation for $P(k)$] --- (Equation 1)."*
+4. **Inductive Step & Conclusion:** State what needs to be proved for $P(k+1)$, take the $\text{LHS}$ of $P(k+1)$, substitute Equation 1, simplify algebraically to obtain the $\text{RHS}$ of $P(k+1)$, and conclude: *"Since both the Basis Step and Inductive Step are established, $P(n)$ is true for all $n \ge n_0$ by Mathematical Induction $\blacksquare$."*
 
 ---
 
-## 6. Example 4: Sum of i × 2^i
+## 3. Fully Solved Lecture Problems (Step-by-Step)
 
-Prove:
+### Problem 1: Sum of the First $n$ Positive Integers
+**Statement:** Prove by mathematical induction that for all integers $n \ge 1$:
 
-\[
-\sum_{i=1}^{n}i2^i=(n-1)2^{n+1}+2
-\]
+$$1 + 2 + 3 + \dots + n = \frac{n(n+1)}{2}$$
 
-Expanded form:
+#### Step-by-Step Proof
+- **Define Proposition:** Let $P(n)$ be the statement $1 + 2 + \dots + n = \frac{n(n+1)}{2}$.
+- **Basis Step ($n = 1$):**
+  - Left-Hand Side ($\text{LHS}$): $1$
+  - Right-Hand Side ($\text{RHS}$): $\frac{1(1 + 1)}{2} = \frac{2}{2} = 1$
+  - Since $\text{LHS} = \text{RHS} = 1$, the basis step $P(1)$ is **true**.
+- **Inductive Hypothesis:**
+  - Assume $P(k)$ is true for an arbitrary integer $k \ge 1$:
+    
+    $$1 + 2 + 3 + \dots + k = \frac{k(k+1)}{2} \quad \text{--- (Equation 1)}$$
 
-\[
-1(2^1)+2(2^2)+3(2^3)+\cdots+n(2^n)
-\]
+- **Inductive Step ($n = k + 1$):**
+  - We must show that $P(k+1)$ is true, i.e.,
+    
+    $$1 + 2 + 3 + \dots + k + (k+1) = \frac{(k+1)((k+1)+1)}{2} = \frac{(k+1)(k+2)}{2}$$
 
-### Step 1: Basis Step
+- Starting with the $\text{LHS}$ of $P(k+1)$:
+    
+    $$\text{LHS} = \underbrace{1 + 2 + 3 + \dots + k}_{\text{Substitute Equation 1}} + (k+1)$$
 
-Put \(n=1\).
+- Substitute the Inductive Hypothesis (Equation 1):
+    
+    $$\text{LHS} = \frac{k(k+1)}{2} + (k+1)$$
 
-LHS:
+- Factor out $(k+1)$:
+    
+    $$\text{LHS} = (k+1) \left[ \frac{k}{2} + 1 \right] = (k+1) \left[ \frac{k + 2}{2} \right] = \frac{(k+1)(k+2)}{2} = \text{RHS}$$
 
-\[
-1(2^1)=2
-\]
-
-RHS:
-
-\[
-(1-1)2^{1+1}+2=0+2=2
-\]
-
-Both sides are equal.
-
-### Step 2: Inductive Hypothesis
-
-Assume:
-
-\[
-\sum_{i=1}^{k}i2^i=(k-1)2^{k+1}+2
-\]
-
-### Step 3: Inductive Step
-
-Add the next term:
-
-\[
-\sum_{i=1}^{k+1}i2^i
-=
-\sum_{i=1}^{k}i2^i+(k+1)2^{k+1}
-\]
-
-Using the hypothesis:
-
-\[
-=(k-1)2^{k+1}+2+(k+1)2^{k+1}
-\]
-
-Combine:
-
-\[
-=2k\cdot2^{k+1}+2
-\]
-
-\[
-=k2^{k+2}+2
-\]
-
-The required expression for \(n=k+1\) is:
-
-\[
-((k+1)-1)2^{(k+1)+1}+2
-\]
-
-\[
-=k2^{k+2}+2
-\]
-
-Both expressions match. Hence, the statement is true.
+- **Conclusion:** Since $\text{LHS} = \text{RHS}$, $P(k+1)$ is true. By the Principle of Mathematical Induction, $P(n)$ is true for all $n \ge 1$ $\blacksquare$.
 
 ---
 
-## 7. General Recipe for Induction
+### Problem 2: Sum of a Geometric Series
+**Statement:** Prove by mathematical induction that for all integers $n \ge 0$:
 
-For any induction question:
+$$1 + 2 + 2^2 + 2^3 + \dots + 2^n = 2^{n+1} - 1$$
 
-1. Identify the starting value \(n_0\).
-2. Write the proposition \(P(n)\).
-3. Verify the basis step.
-4. Assume \(P(k)\) is true.
-5. Write the statement for \(P(k+1)\).
-6. Use the inductive hypothesis.
-7. Simplify until you reach the required expression.
-8. Write the conclusion.
+#### Step-by-Step Proof
+- **Define Proposition:** Let $P(n)$ be the statement $\sum_{i=0}^n 2^i = 2^{n+1} - 1$.
+- **Basis Step ($n = 0$):**
+  - $\text{LHS} = 2^0 = 1$
+  - $\text{RHS} = 2^{0+1} - 1 = 2^1 - 1 = 1$
+  - Since $\text{LHS} = \text{RHS} = 1$, $P(0)$ is **true**. *(Note: Basis starts at $n=0$ as specified by the problem domain).*
+- **Inductive Hypothesis:**
+  - Assume $P(k)$ is true for some integer $k \ge 0$:
+    
+    $$1 + 2 + 2^2 + \dots + 2^k = 2^{k+1} - 1 \quad \text{--- (Equation 1)}$$
 
-**Important:** You cannot skip the basis step. Proving only that \(P(k)\Rightarrow P(k+1)\) is not enough. You must first establish that the chain starts.
+- **Inductive Step ($n = k + 1$):**
+  - We must show that $P(k+1)$ is true:
+    
+    $$1 + 2 + 2^2 + \dots + 2^k + 2^{k+1} = 2^{(k+1)+1} - 1 = 2^{k+2} - 1$$
 
----
+- Evaluate the $\text{LHS}$ of $P(k+1)$:
+    
+    $$\text{LHS} = \underbrace{(1 + 2 + 2^2 + \dots + 2^k)}_{\text{Substitute Equation 1}} + 2^{k+1}$$
 
-# PART 2 — SETS AND GENERALIZED SET IDENTITIES
+- Substitute Equation 1:
+    
+    $$\text{LHS} = (2^{k+1} - 1) + 2^{k+1}$$
 
-## 8. Basic Set Operations
+- Combine like terms ($2^{k+1} + 2^{k+1} = 2 \cdot 2^{k+1}$):
+    
+    $$\text{LHS} = 2 \cdot 2^{k+1} - 1 = 2^{k+2} - 1 = \text{RHS}$$
 
-Let \(A\) and \(B\) be sets.
-
-### A. Intersection
-
-Symbol:
-
-\[
-A\cap B
-\]
-
-Meaning: Elements that are present in BOTH sets.
-
-Example:
-
-\[
-A=\{1,2,3\}
-\]
-
-\[
-B=\{2,3,4\}
-\]
-
-Therefore:
-
-\[
-A\cap B=\{2,3\}
-\]
-
-Memory trick: **AND = Intersection**
-
-### B. Union
-
-Symbol:
-
-\[
-A\cup B
-\]
-
-Meaning: Elements that are present in A OR B OR both.
-
-Using the same sets:
-
-\[
-A\cup B=\{1,2,3,4\}
-\]
-
-Memory trick: **OR = Union**
-
-### C. Complement
-
-Symbol:
-
-\[
-A^c
-\]
-
-Meaning: Everything in the universal set that is NOT in A.
-
-Example:
-
-\[
-U=\{1,2,3,4,5\}
-\]
-
-\[
-A=\{1,2,3\}
-\]
-
-Therefore:
-
-\[
-A^c=\{4,5\}
-\]
+- **Conclusion:** $P(k+1)$ holds. Thus, $P(n)$ is true for all $n \ge 0$ $\blacksquare$.
 
 ---
 
-## 9. Generalized De Morgan's Law
+### Problem 3: Sum of Squares of the First $n$ Integers
+**Statement:** Prove by mathematical induction that for all integers $n \ge 1$:
 
-One important identity is:
+$$1^2 + 2^2 + 3^2 + \dots + n^2 = \frac{n(n+1)(2n+1)}{6}$$
 
-\[
-\left(\bigcap_{j=1}^{n}A_j\right)^c
-=
-\bigcup_{j=1}^{n}A_j^c
-\]
+#### Step-by-Step Proof
+- **Basis Step ($n = 1$):**
+  - $\text{LHS} = 1^2 = 1$
+  - $\text{RHS} = \frac{1(1+1)(2(1)+1)}{6} = \frac{1 \cdot 2 \cdot 3}{6} = \frac{6}{6} = 1$
+  - Basis step $P(1)$ is **true**.
+- **Inductive Hypothesis:**
+  - Assume $P(k)$ is true for $k \ge 1$:
+    
+    $$1^2 + 2^2 + 3^2 + \dots + k^2 = \frac{k(k+1)(2k+1)}{6} \quad \text{--- (Equation 1)}$$
 
-In simple words:
+- **Inductive Step ($n = k + 1$):**
+  - We must show that $P(k+1)$ is true:
+    
+    $$1^2 + 2^2 + \dots + k^2 + (k+1)^2 = \frac{(k+1)((k+1)+1)(2(k+1)+1)}{6} = \frac{(k+1)(k+2)(2k+3)}{6}$$
 
-**The complement of an intersection equals the union of the complements.**
+- Evaluate $\text{LHS}$:
+    
+    $$\text{LHS} = \frac{k(k+1)(2k+1)}{6} + (k+1)^2$$
 
-Remember:
+- Factor out $(k+1)$:
+    
+    $$\text{LHS} = (k+1) \left[ \frac{k(2k+1)}{6} + (k+1) \right] = (k+1) \left[ \frac{2k^2 + k + 6k + 6}{6} \right] = (k+1) \left[ \frac{2k^2 + 7k + 6}{6} \right]$$
 
-- Intersection changes into union.
-- Union changes into intersection.
-- Complement is applied to each set.
+- Factor the quadratic expression $2k^2 + 7k + 6 = (k+2)(2k+3)$:
+    
+    $$\text{LHS} = \frac{(k+1)(k+2)(2k+3)}{6} = \text{RHS}$$
 
-For example, with three sets:
-
-\[
-(A_1\cap A_2\cap A_3)^c
-=
-A_1^c\cup A_2^c\cup A_3^c
-\]
-
-Memory trick:
-
-**De Morgan's Law = Change AND to OR, or OR to AND, when taking the complement.**
-
-### Proof by Mathematical Induction
-
-We want to prove:
-
-\[
-\left(\bigcap_{j=1}^{n}A_j\right)^c
-=
-\bigcup_{j=1}^{n}A_j^c
-\]
-
-#### Step 1: Basis Step
-
-For \(n=2\), the identity becomes:
-
-\[
-(A_1\cap A_2)^c=A_1^c\cup A_2^c
-\]
-
-This is the ordinary De Morgan's law, which is true.
-
-#### Step 2: Inductive Hypothesis
-
-Assume the identity is true for \(n=k\):
-
-\[
-\left(\bigcap_{j=1}^{k}A_j\right)^c
-=
-\bigcup_{j=1}^{k}A_j^c
-\]
-
-#### Step 3: Inductive Step
-
-We need to prove it for \(n=k+1\):
-
-\[
-\left(\bigcap_{j=1}^{k+1}A_j\right)^c
-=
-\bigcup_{j=1}^{k+1}A_j^c
-\]
-
-Let:
-
-\[
-B=\bigcap_{j=1}^{k}A_j
-\]
-
-Then:
-
-\[
-(B\cap A_{k+1})^c
-\]
-
-Using ordinary De Morgan's law:
-
-\[
-=B^c\cup A_{k+1}^c
-\]
-
-Using the inductive hypothesis:
-
-\[
-=\left(\bigcup_{j=1}^{k}A_j^c\right)
-\cup A_{k+1}^c
-\]
-
-Therefore:
-
-\[
-=\bigcup_{j=1}^{k+1}A_j^c
-\]
-
-This is exactly what we needed to prove.
-
-Hence, the generalized De Morgan's law is true.
+- **Conclusion:** $P(k+1)$ is true, so $P(n)$ is true for all $n \ge 1$ $\blacksquare$.
 
 ---
 
-## 10. Sum of First n Odd Numbers
+### Problem 4: Exponential-Linear Summation
+**Statement:** Prove by mathematical induction that for all integers $n \ge 1$:
 
-Prove:
+$$\sum_{i=1}^n i \cdot 2^i = 1 \cdot 2^1 + 2 \cdot 2^2 + 3 \cdot 2^3 + \dots + n \cdot 2^n = (n-1)2^{n+1} + 2$$
 
-\[
-1+3+5+\cdots+(2n-1)=n^2
-\]
+#### Step-by-Step Proof
+- **Basis Step ($n = 1$):**
+  - $\text{LHS} = 1 \cdot 2^1 = 2$
+  - $\text{RHS} = (1-1)2^{1+1} + 2 = 0 \cdot 2^2 + 2 = 2$
+  - Since $\text{LHS} = \text{RHS} = 2$, $P(1)$ is **true**.
+- **Inductive Hypothesis:**
+  - Assume $P(k)$ holds for $k \ge 1$:
+    
+    $$\sum_{i=1}^k i \cdot 2^i = (k-1)2^{k+1} + 2 \quad \text{--- (Equation 1)}$$
 
-This means:
+- **Inductive Step ($n = k + 1$):**
+  - We must show that $P(k+1)$ is true:
+    
+    $$\sum_{i=1}^{k+1} i \cdot 2^i = ((k+1)-1)2^{(k+1)+1} + 2 = k \cdot 2^{k+2} + 2$$
 
-The sum of the first \(n\) odd numbers is equal to \(n^2\).
+- Evaluate $\text{LHS}$ of $P(k+1)$:
+    
+    $$\text{LHS} = \sum_{i=1}^k i \cdot 2^i + (k+1)2^{k+1}$$
 
-### Visual Understanding
+- Substitute Equation 1:
+    
+    $$\text{LHS} = \left[ (k-1)2^{k+1} + 2 \right] + (k+1)2^{k+1}$$
 
-Think of arranging dots into squares:
+- Group terms containing $2^{k+1}$:
+    
+    $$\text{LHS} = \left[ (k-1) + (k+1) \right] 2^{k+1} + 2 = (2k) \cdot 2^{k+1} + 2 = k \cdot (2 \cdot 2^{k+1}) + 2 = k \cdot 2^{k+2} + 2 = \text{RHS}$$
 
-- First odd number: 1 dot → \(1\times1\)
-- First two odd numbers: 1+3 = 4 dots → \(2\times2\)
-- First three odd numbers: 1+3+5 = 9 dots → \(3\times3\)
-- First four odd numbers: 1+3+5+7 = 16 dots → \(4\times4\)
-
-The pattern is:
-
-\[
-1=1^2
-\]
-
-\[
-1+3=2^2
-\]
-
-\[
-1+3+5=3^2
-\]
-
-\[
-1+3+5+7=4^2
-\]
-
-### Proof by Induction
-
-#### Step 1: Basis Step
-
-Put \(n=1\):
-
-LHS:
-
-\[
-1
-\]
-
-RHS:
-
-\[
-1^2=1
-\]
-
-Both sides are equal.
-
-#### Step 2: Inductive Hypothesis
-
-Assume:
-
-\[
-1+3+5+\cdots+(2k-1)=k^2
-\]
-
-#### Step 3: Inductive Step
-
-We need to prove:
-
-\[
-1+3+\cdots+(2k-1)+(2(k+1)-1)
-=(k+1)^2
-\]
-
-Simplify the new odd number:
-
-\[
-2(k+1)-1=2k+1
-\]
-
-Using the hypothesis:
-
-\[
-=k^2+(2k+1)
-\]
-
-\[
-=k^2+2k+1
-\]
-
-Factorize:
-
-\[
-=(k+1)^2
-\]
-
-This is the required expression.
-
-Therefore:
-
-\[
-1+3+5+\cdots+(2n-1)=n^2
-\]
-
-is true for every positive integer \(n\).
+- **Conclusion:** $P(k+1)$ is established. By mathematical induction, $P(n)$ holds for all $n \ge 1$ $\blacksquare$.
 
 ---
 
-# PART 3 — QUICK REVISION
+## 4. Generalization of Set Identities (De Morgan's Law for n Sets)
 
-## 11. Important Formulas
+Mathematical induction is not limited to numeric formulas; it is also used to generalize set theory identities from $2$ sets to $n$ sets.
 
-| Concept | Formula |
-|---|---|
-| Sum of first n integers | \(\frac{n(n+1)}{2}\) |
-| Geometric series | \(1+2+\cdots+2^n=2^{n+1}-1\) |
-| Sum of squares | \(\frac{n(n+1)(2n+1)}{6}\) |
-| Sum of first n odd numbers | \(n^2\) |
-| Generalized De Morgan | \((\bigcap A_j)^c=\bigcup A_j^c\) |
+### Theorem: Generalized De Morgan's Law
+For any $n \ge 2$ sets $A_1, A_2, \dots, A_n$:
 
-Another formula covered:
+$$\left( \bigcap_{j=1}^n A_j \right)^c = \bigcup_{j=1}^n A_j^c$$
 
-\[
-\sum_{i=1}^{n}i2^i=(n-1)2^{n+1}+2
-\]
+#### Proof by Mathematical Induction
+- **Basis Step ($n = 2$):**
+  For $n = 2$, the statement becomes:
+  
+  $$(A_1 \cap A_2)^c = A_1^c \cup A_2^c$$
 
-## 12. Important Terms
+  This is the standard two-set De Morgan's Law, which has already been established as logically true. Thus, $P(2)$ is **true**.
 
-| Term | Meaning |
-|---|---|
-| Mathematical Induction | A method of proving statements for all integers from a starting value |
-| Basis Step | Checking the first value |
-| Inductive Hypothesis | Assuming \(P(k)\) is true |
-| Inductive Step | Proving \(P(k+1)\) using \(P(k)\) |
-| LHS | Left-Hand Side |
-| RHS | Right-Hand Side |
-| Intersection | Elements common to sets |
-| Union | Elements in either or both sets |
-| Complement | Elements outside a set but inside the universal set |
+- **Inductive Hypothesis:**
+  Assume the generalized law holds for $k \ge 2$ sets:
 
-## 13. Common Mistakes to Avoid
+  $$\left( \bigcap_{j=1}^k A_j \right)^c = \bigcup_{j=1}^k A_j^c \quad \text{--- (Equation 1)}$$
 
-1. Never forget the basis step.
-2. Do not assume \(P(k+1)\); assume only \(P(k)\).
-3. Clearly write what you need to prove for \(k+1\).
-4. When using the inductive hypothesis, replace the matching expression carefully.
-5. Do not stop before reaching the required RHS.
-6. In De Morgan's law, remember to change intersection to union and union to intersection.
+- **Inductive Step ($n = k + 1$):**
+  We must prove the statement for $k+1$ sets:
 
-## 14. Quick Self-Test
+  $$\left( \bigcap_{j=1}^{k+1} A_j \right)^c = \bigcup_{j=1}^{k+1} A_j^c$$
 
-1. What are the two main steps of mathematical induction?
-2. What does the inductive hypothesis mean?
-3. What is the difference between \(P(k)\) and \(P(k+1)\)?
-4. What is the formula for the sum of the first \(n\) positive integers?
-5. What does intersection mean?
-6. What does union mean?
-7. What happens to intersection when applying De Morgan's law?
-8. What is the sum of the first five odd numbers?
-9. Why is the basis step necessary?
-10. What is the purpose of the inductive step?
+- Evaluate the $\text{LHS}$:
 
-### Answers
+  $$\text{LHS} = \left( \left( \bigcap_{j=1}^k A_j \right) \cap A_{k+1} \right)^c$$
 
-1. Basis step and inductive step.
-2. Assuming the statement is true for \(n=k\).
-3. \(P(k)\) is assumed true; \(P(k+1)\) must be proved.
-4. \(\frac{n(n+1)}{2}\).
-5. Elements common to both sets.
-6. Elements in either or both sets.
-7. It changes into union.
-8. \(1+3+5+7+9=25=5^2\).
-9. It establishes the starting point of the induction.
-10. To prove that truth at \(k\) implies truth at \(k+1\).
+- Let $B = \bigcap_{j=1}^k A_j$. Then $\text{LHS} = (B \cap A_{k+1})^c$.
+- Apply the basic two-set De Morgan's Law to $(B \cap A_{k+1})^c$:
+
+  $$(B \cap A_{k+1})^c = B^c \cup A_{k+1}^c$$
+
+- Substitute $B^c = \left( \bigcap_{j=1}^k A_j \right)^c$:
+
+  $$\text{LHS} = \left( \bigcap_{j=1}^k A_j \right)^c \cup A_{k+1}^c$$
+
+- Apply the Inductive Hypothesis (Equation 1) to replace $\left( \bigcap_{j=1}^k A_j \right)^c$:
+
+  $$\text{LHS} = \left( \bigcup_{j=1}^k A_j^c \right) \cup A_{k+1}^c = \bigcup_{j=1}^{k+1} A_j^c = \text{RHS}$$
+
+- **Conclusion:** The identity holds for $k+1$ sets. By induction, the Generalized De Morgan's Law holds for all $n \ge 2$ $\blacksquare$.
 
 ---
 
-**Final Reminder:** Mathematical induction always follows this pattern:
+## 5. High-Probability Exam Practice Questions & Solutions
 
-**BASE → ASSUME → PROVE NEXT → CONCLUDE**
+### Part A: Multiple Choice Questions (1 Mark Each)
 
+1. **In a mathematical induction proof, the assumption that $P(n)$ is true for $n = k$ is called the:**
+   - A) Base case
+   - B) Inductive Hypothesis
+   - C) Inductive Conjunction
+   - D) Universal Instantiation
+
+2. **If the basis step of a mathematical induction proof starts at $n = 0$, the proof establishes that $P(n)$ is true for:**
+   - A) All positive integers ($n \ge 1$)
+   - B) All non-negative integers ($n \ge 0$)
+   - C) All real numbers
+   - D) Only even integers
+
+3. **What is the correct logical expression representing the Principle of Mathematical Induction starting at $n = 1$?**
+   - A) $P(1) \implies P(k+1)$
+   - B) $[P(1) \land \forall k \ge 1 (P(k) \implies P(k+1))] \implies \forall n \ge 1 P(n)$
+   - C) $P(k) \land P(k+1) \implies P(n)$
+   - D) $\forall n [P(n) \implies P(n+1)]$
+
+---
+
+### Part B: Short & Long Subjective Questions
+
+#### Question 4 (3 Marks — Short Question)
+Identify the flaw in the following reasoning: *"To prove $P(n)$ by mathematical induction, I showed that $P(k) \implies P(k+1)$ for all $k \ge 1$. Therefore, $P(n)$ is true for all $n \ge 1$."*
+
+<details>
+<summary><b>Click to View Solution</b></summary>
+
+The flaw is the complete omission of the **Basis Step**. Mathematical induction requires establishing that the initial statement $P(1)$ is true. Without the basis step, the chain of implications has no starting point (like having dominoes close together without pushing the first one).
+
+</details>
+
+---
+
+#### Question 5 (5 Marks — Formal Long Proof)
+Prove by mathematical induction that for all integers $n \ge 1$:
+
+$$1 + 3 + 5 + \dots + (2n - 1) = n^2$$
+
+*(The sum of the first $n$ odd positive integers is $n^2$).*
+
+<details>
+<summary><b>Click to View Step-by-Step Solution</b></summary>
+
+1. **Proposition:** Let $P(n)$ be $1 + 3 + 5 + \dots + (2n-1) = n^2$.
+2. **Basis Step ($n = 1$):**
+   - $\text{LHS} = 2(1) - 1 = 1$
+   - $\text{RHS} = 1^2 = 1$
+   - Since $\text{LHS} = \text{RHS} = 1$, $P(1)$ is **true**.
+3. **Inductive Hypothesis:** Assume $P(k)$ is true for $k \ge 1$:
+
+   $$1 + 3 + 5 + \dots + (2k - 1) = k^2 \quad \text{--- (Equation 1)}$$
+
+4. **Inductive Step ($n = k + 1$):**
+   - We must prove $P(k+1)$: $1 + 3 + \dots + (2k-1) + [2(k+1)-1] = (k+1)^2$.
+   - Simplify the $(k+1)$-th term: $2(k+1) - 1 = 2k + 2 - 1 = 2k + 1$.
+   - Evaluate $\text{LHS}$:
+
+     $$\text{LHS} = \underbrace{1 + 3 + \dots + (2k-1)}_{\text{Substitute Equation 1}} + (2k+1)$$
+
+     $$\text{LHS} = k^2 + 2k + 1 = (k+1)^2 = \text{RHS}$$
+
+5. **Conclusion:** $P(k+1)$ is true. By Mathematical Induction, $P(n)$ is true for all $n \ge 1$ $\blacksquare$.
+
+</details>
