@@ -84,15 +84,15 @@ $$1 + 2 + 3 + \dots + n = \frac{n(n+1)}{2}$$
     
     $$1 + 2 + 3 + \dots + k + (k+1) = \frac{(k+1)((k+1)+1)}{2} = \frac{(k+1)(k+2)}{2}$$
 
-  - Starting with the $\text{LHS}$ of $P(k+1)$:
+- Starting with the $\text{LHS}$ of $P(k+1)$:
     
     $$\text{LHS} = \underbrace{1 + 2 + 3 + \dots + k}_{\text{Substitute Equation 1}} + (k+1)$$
 
-  - Substitute the Inductive Hypothesis (Equation 1):
+- Substitute the Inductive Hypothesis (Equation 1):
     
     $$\text{LHS} = \frac{k(k+1)}{2} + (k+1)$$
 
-  - Factor out $(k+1)$:
+- Factor out $(k+1)$:
     
     $$\text{LHS} = (k+1) \left[ \frac{k}{2} + 1 \right] = (k+1) \left[ \frac{k + 2}{2} \right] = \frac{(k+1)(k+2)}{2} = \text{RHS}$$
 
@@ -121,15 +121,15 @@ $$1 + 2 + 2^2 + 2^3 + \dots + 2^n = 2^{n+1} - 1$$
     
     $$1 + 2 + 2^2 + \dots + 2^k + 2^{k+1} = 2^{(k+1)+1} - 1 = 2^{k+2} - 1$$
 
-  - Evaluate the $\text{LHS}$ of $P(k+1)$:
+- Evaluate the $\text{LHS}$ of $P(k+1)$:
     
     $$\text{LHS} = \underbrace{(1 + 2 + 2^2 + \dots + 2^k)}_{\text{Substitute Equation 1}} + 2^{k+1}$$
 
-  - Substitute Equation 1:
+- Substitute Equation 1:
     
     $$\text{LHS} = (2^{k+1} - 1) + 2^{k+1}$$
 
-  - Combine like terms ($2^{k+1} + 2^{k+1} = 2 \cdot 2^{k+1}$):
+- Combine like terms ($2^{k+1} + 2^{k+1} = 2 \cdot 2^{k+1}$):
     
     $$\text{LHS} = 2 \cdot 2^{k+1} - 1 = 2^{k+2} - 1 = \text{RHS}$$
 
@@ -157,15 +157,15 @@ $$1^2 + 2^2 + 3^2 + \dots + n^2 = \frac{n(n+1)(2n+1)}{6}$$
     
     $$1^2 + 2^2 + \dots + k^2 + (k+1)^2 = \frac{(k+1)((k+1)+1)(2(k+1)+1)}{6} = \frac{(k+1)(k+2)(2k+3)}{6}$$
 
-  - Evaluate $\text{LHS}$:
+- Evaluate $\text{LHS}$:
     
     $$\text{LHS} = \frac{k(k+1)(2k+1)}{6} + (k+1)^2$$
 
-  - Factor out $(k+1)$:
+- Factor out $(k+1)$:
     
     $$\text{LHS} = (k+1) \left[ \frac{k(2k+1)}{6} + (k+1) \right] = (k+1) \left[ \frac{2k^2 + k + 6k + 6}{6} \right] = (k+1) \left[ \frac{2k^2 + 7k + 6}{6} \right]$$
 
-  - Factor the quadratic expression $2k^2 + 7k + 6 = (k+2)(2k+3)$:
+- Factor the quadratic expression $2k^2 + 7k + 6 = (k+2)(2k+3)$:
     
     $$\text{LHS} = \frac{(k+1)(k+2)(2k+3)}{6} = \text{RHS}$$
 
@@ -193,15 +193,15 @@ $$\sum_{i=1}^n i \cdot 2^i = 1 \cdot 2^1 + 2 \cdot 2^2 + 3 \cdot 2^3 + \dots + n
     
     $$\sum_{i=1}^{k+1} i \cdot 2^i = ((k+1)-1)2^{(k+1)+1} + 2 = k \cdot 2^{k+2} + 2$$
 
-  - Evaluate $\text{LHS}$ of $P(k+1)$:
+- Evaluate $\text{LHS}$ of $P(k+1)$:
     
     $$\text{LHS} = \sum_{i=1}^k i \cdot 2^i + (k+1)2^{k+1}$$
 
-  - Substitute Equation 1:
+- Substitute Equation 1:
     
     $$\text{LHS} = \left[ (k-1)2^{k+1} + 2 \right] + (k+1)2^{k+1}$$
 
-  - Group terms containing $2^{k+1}$:
+- Group terms containing $2^{k+1}$:
     
     $$\text{LHS} = \left[ (k-1) + (k+1) \right] 2^{k+1} + 2 = (2k) \cdot 2^{k+1} + 2 = k \cdot (2 \cdot 2^{k+1}) + 2 = k \cdot 2^{k+2} + 2 = \text{RHS}$$
 
@@ -209,7 +209,7 @@ $$\sum_{i=1}^n i \cdot 2^i = 1 \cdot 2^1 + 2 \cdot 2^2 + 3 \cdot 2^3 + \dots + n
 
 ---
 
-## 4. Generalization of Set Identities (De Morgan's Law for $n$ Sets)
+## 4. Generalization of Set Identities (De Morgan's Law for n Sets)
 
 Mathematical induction is not limited to numeric formulas; it is also used to generalize set theory identities from $2$ sets to $n$ sets.
 
@@ -230,59 +230,99 @@ $$\left( \bigcap_{j=1}^n A_j \right)^c = \bigcup_{j=1}^n A_j^c$$
   Assume the generalized law holds for $k \ge 2$ sets:
 
   $$\left( \bigcap_{j=1}^k A_j \right)^c = \bigcup_{j=1}^k A_j^c \quad \text{--- (Equation 1)}$$
-• Inductive Step ($n = k + 1$):
-We must prove the statement for $k+1$ sets:$$\left( \bigcap_{j=1}^{k+1} A_j \right)^c = \bigcup_{j=1}^{k+1} A_j^c$$
-	• Evaluate the $\text{LHS}$:$$\text{LHS} = \left( \left( \bigcap_{j=1}^k A_j \right) \cap A_{k+1} \right)^c$$
-	• Let $B = \bigcap_{j=1}^k A_j$. Then $\text{LHS} = (B \cap A_{k+1})^c$.
-	• Apply the basic two-set De Morgan's Law to $(B \cap A_{k+1})^c$:$$(B \cap A_{k+1})^c = B^c \cup A_{k+1}^c$$
-	• Substitute $B^c = \left( \bigcap_{j=1}^k A_j \right)^c$:$$\text{LHS} = \left( \bigcap_{j=1}^k A_j \right)^c \cup A_{k+1}^c$$
-	• Apply the Inductive Hypothesis (Equation 1) to replace $\left( \bigcap_{j=1}^k A_j \right)^c$:$$\text{LHS} = \left( \bigcup_{j=1}^k A_j^c \right) \cup A_{k+1}^c = \bigcup_{j=1}^{k+1} A_j^c = \text{RHS}$$
-• Conclusion: The identity holds for $k+1$ sets. By induction, the Generalized De Morgan's Law holds for all $n \ge 2$ $\blacksquare$.
 
-5. High-Probability Exam Practice Questions & Solutions
+- **Inductive Step ($n = k + 1$):**
+  We must prove the statement for $k+1$ sets:
 
+  $$\left( \bigcap_{j=1}^{k+1} A_j \right)^c = \bigcup_{j=1}^{k+1} A_j^c$$
 
-Part A: Multiple Choice Questions (1 Mark Each)
+- Evaluate the $\text{LHS}$:
 
-1. In a mathematical induction proof, the assumption that $P(n)$ is true for $n = k$ is called the:
-• A) Base case
-• B) Inductive Hypothesis
-• C) Inductive Conjunction
-• D) Universal Instantiation
-2. If the basis step of a mathematical induction proof starts at $n = 0$, the proof establishes that $P(n)$ is true for:
-• A) All positive integers ($n \ge 1$)
-• B) All non-negative integers ($n \ge 0$)
-• C) All real numbers
-• D) Only even integers
-3. What is the correct logical expression representing the Principle of Mathematical Induction starting at $n = 1$?
-• A) $P(1) \implies P(k+1)$
-• B) $[P(1) \land \forall k \ge 1 (P(k) \implies P(k+1))] \implies \forall n \ge 1 P(n)$
-• C) $P(k) \land P(k+1) \implies P(n)$
-• D) $\forall n [P(n) \implies P(n+1)]$
+  $$\text{LHS} = \left( \left( \bigcap_{j=1}^k A_j \right) \cap A_{k+1} \right)^c$$
 
-Part B: Short & Long Subjective Questions
+- Let $B = \bigcap_{j=1}^k A_j$. Then $\text{LHS} = (B \cap A_{k+1})^c$.
+- Apply the basic two-set De Morgan's Law to $(B \cap A_{k+1})^c$:
 
+  $$(B \cap A_{k+1})^c = B^c \cup A_{k+1}^c$$
 
-Question 4 (3 Marks — Short Question)
+- Substitute $B^c = \left( \bigcap_{j=1}^k A_j \right)^c$:
 
-Identify the flaw in the following reasoning: "To prove $P(n)$ by mathematical induction, I showed that $P(k) \implies P(k+1)$ for all $k \ge 1$. Therefore, $P(n)$ is true for all $n \ge 1$."
-Click to View Solution
-The flaw is the complete omission of the Basis Step. Mathematical induction requires establishing that the initial statement $P(1)$ is true. Without the basis step, the chain of implications has no starting point (like having dominoes close together without pushing the first one).
+  $$\text{LHS} = \left( \bigcap_{j=1}^k A_j \right)^c \cup A_{k+1}^c$$
 
-Question 5 (5 Marks — Formal Long Proof)
+- Apply the Inductive Hypothesis (Equation 1) to replace $\left( \bigcap_{j=1}^k A_j \right)^c$:
 
+  $$\text{LHS} = \left( \bigcup_{j=1}^k A_j^c \right) \cup A_{k+1}^c = \bigcup_{j=1}^{k+1} A_j^c = \text{RHS}$$
+
+- **Conclusion:** The identity holds for $k+1$ sets. By induction, the Generalized De Morgan's Law holds for all $n \ge 2$ $\blacksquare$.
+
+---
+
+## 5. High-Probability Exam Practice Questions & Solutions
+
+### Part A: Multiple Choice Questions (1 Mark Each)
+
+1. **In a mathematical induction proof, the assumption that $P(n)$ is true for $n = k$ is called the:**
+   - A) Base case
+   - B) Inductive Hypothesis
+   - C) Inductive Conjunction
+   - D) Universal Instantiation
+
+2. **If the basis step of a mathematical induction proof starts at $n = 0$, the proof establishes that $P(n)$ is true for:**
+   - A) All positive integers ($n \ge 1$)
+   - B) All non-negative integers ($n \ge 0$)
+   - C) All real numbers
+   - D) Only even integers
+
+3. **What is the correct logical expression representing the Principle of Mathematical Induction starting at $n = 1$?**
+   - A) $P(1) \implies P(k+1)$
+   - B) $[P(1) \land \forall k \ge 1 (P(k) \implies P(k+1))] \implies \forall n \ge 1 P(n)$
+   - C) $P(k) \land P(k+1) \implies P(n)$
+   - D) $\forall n [P(n) \implies P(n+1)]$
+
+---
+
+### Part B: Short & Long Subjective Questions
+
+#### Question 4 (3 Marks — Short Question)
+Identify the flaw in the following reasoning: *"To prove $P(n)$ by mathematical induction, I showed that $P(k) \implies P(k+1)$ for all $k \ge 1$. Therefore, $P(n)$ is true for all $n \ge 1$."*
+
+<details>
+<summary><b>Click to View Solution</b></summary>
+
+The flaw is the complete omission of the **Basis Step**. Mathematical induction requires establishing that the initial statement $P(1)$ is true. Without the basis step, the chain of implications has no starting point (like having dominoes close together without pushing the first one).
+
+</details>
+
+---
+
+#### Question 5 (5 Marks — Formal Long Proof)
 Prove by mathematical induction that for all integers $n \ge 1$:
+
 $$1 + 3 + 5 + \dots + (2n - 1) = n^2$$
-(The sum of the first $n$ odd positive integers is $n^2$).
-Click to View Step-by-Step Solution
-1. Proposition: Let $P(n)$ be $1 + 3 + 5 + \dots + (2n-1) = n^2$.
-2. Basis Step ($n = 1$):
-	• $\text{LHS} = 2(1) - 1 = 1$
-	• $\text{RHS} = 1^2 = 1$
-	• Since $\text{LHS} = \text{RHS} = 1$, $P(1)$ is true.
-3. Inductive Hypothesis: Assume $P(k)$ is true for $k \ge 1$:$$1 + 3 + 5 + \dots + (2k - 1) = k^2 \quad \text{--- (Equation 1)}$$
-4. Inductive Step ($n = k + 1$):
-	• We must prove $P(k+1)$: $1 + 3 + \dots + (2k-1) + [2(k+1)-1] = (k+1)^2$.
-	• Simplify the $(k+1)$-th term: $2(k+1) - 1 = 2k + 2 - 1 = 2k + 1$.
-	• Evaluate $\text{LHS}$:$$\text{LHS} = \underbrace{1 + 3 + \dots + (2k-1)}_{\text{Substitute Equation 1}} + (2k+1)$$$$\text{LHS} = k^2 + 2k + 1 = (k+1)^2 = \text{RHS}$$
-5. Conclusion: $P(k+1)$ is true. By Mathematical Induction, $P(n)$ is true for all $n \ge 1$ $\blacksquare$.
+
+*(The sum of the first $n$ odd positive integers is $n^2$).*
+
+<details>
+<summary><b>Click to View Step-by-Step Solution</b></summary>
+
+1. **Proposition:** Let $P(n)$ be $1 + 3 + 5 + \dots + (2n-1) = n^2$.
+2. **Basis Step ($n = 1$):**
+   - $\text{LHS} = 2(1) - 1 = 1$
+   - $\text{RHS} = 1^2 = 1$
+   - Since $\text{LHS} = \text{RHS} = 1$, $P(1)$ is **true**.
+3. **Inductive Hypothesis:** Assume $P(k)$ is true for $k \ge 1$:
+
+   $$1 + 3 + 5 + \dots + (2k - 1) = k^2 \quad \text{--- (Equation 1)}$$
+
+4. **Inductive Step ($n = k + 1$):**
+   - We must prove $P(k+1)$: $1 + 3 + \dots + (2k-1) + [2(k+1)-1] = (k+1)^2$.
+   - Simplify the $(k+1)$-th term: $2(k+1) - 1 = 2k + 2 - 1 = 2k + 1$.
+   - Evaluate $\text{LHS}$:
+
+     $$\text{LHS} = \underbrace{1 + 3 + \dots + (2k-1)}_{\text{Substitute Equation 1}} + (2k+1)$$
+
+     $$\text{LHS} = k^2 + 2k + 1 = (k+1)^2 = \text{RHS}$$
+
+5. **Conclusion:** $P(k+1)$ is true. By Mathematical Induction, $P(n)$ is true for all $n \ge 1$ $\blacksquare$.
+
+</details>
