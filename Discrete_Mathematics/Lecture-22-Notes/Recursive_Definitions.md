@@ -1,5 +1,5 @@
 
-```markdown
+
 # MTH202 Lecture 22 — Recursive Definitions, Sets, Strings & Operations
 
 Let's learn this entire lecture from the basics using simple language, structured steps, small examples, and exam-style thinking.
