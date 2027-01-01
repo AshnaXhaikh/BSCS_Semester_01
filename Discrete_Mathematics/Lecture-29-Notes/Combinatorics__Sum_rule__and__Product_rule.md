@@ -2,7 +2,8 @@
 
 Combinatorics is the branch of Discrete Mathematics focused on **counting and arranging objects** without having to list every single possibility one by one. It is the foundation for **probability**, **algorithm complexity analysis**, **computer simulations**, and aptitude tests (like the GRE).
 
-Everything in this lecture boils down to **two core rules**—and knowing when to **add** versus when to **multiply**.
+> [!IMPORTANT]
+> **Everything in this lecture boils down to two core rules** — knowing when to **add** (Sum Rule) and when to **multiply** (Product Rule).
 
 ---
 
@@ -17,9 +18,10 @@ Everything in this lecture boils down to **two core rules**—and knowing when t
 
 ## 1. The Sum Rule ("OR" $\to$ Add)
 
-**Concept:** If Event 1 can happen in $n_1$ ways and Event 2 can happen in $n_2$ ways, and the two events **do not overlap** (they cannot happen at the same time), then **Event 1 OR Event 2** can happen in:
-
-$$n_1 + n_2 \text{ ways}$$
+> [!NOTE]
+> **Concept:** If Event 1 can happen in $n_1$ ways and Event 2 can happen in $n_2$ ways, and the two events **do not overlap** (they cannot happen at the same time), then **Event 1 OR Event 2** can happen in:
+>
+> $$n_1 + n_2 \text{ ways}$$
 
 - **General Rule (multiple events):** $n_1 + n_2 + n_3 + \dots$
 - **Set Theory Version (Disjoint Sets):** If finite sets $A_1, A_2, \dots, A_k$ have no common elements ($A_i \cap A_j = \emptyset$ for $i \neq j$), then:
@@ -44,9 +46,10 @@ $$23 + 15 + 19 = 57 \text{ choices}$$
 
 ## 2. The Product Rule ("AND" $\to$ Multiply)
 
-**Concept:** If Event 1 can happen in $n_1$ ways, and for each of those ways Event 2 can happen in $n_2$ ways, then **Event 1 AND Event 2** together can happen in:
-
-$$n_1 \times n_2 \text{ ways}$$
+> [!NOTE]
+> **Concept:** If Event 1 can happen in $n_1$ ways, and for each of those ways Event 2 can happen in $n_2$ ways, then **Event 1 AND Event 2** together can happen in:
+>
+> $$n_1 \times n_2 \text{ ways}$$
 
 - **General Rule (multiple sequential steps):** $n_1 \times n_2 \times n_3 \times \dots$
 - **Set Theory Version (Cartesian Product):** For finite sets $A_1, A_2, \dots, A_k$:
@@ -97,11 +100,15 @@ Each bit can be `0` or `1` (2 choices per position):
 | All letters and digits distinct | $26 \times 25 \times 24 \times 10 \times 9 \times 8$ |
 | Begins with `AB` and all distinct | $1 \times 1 \times 24 \times 10 \times 9 \times 8$ |
 
+> [!CAUTION]
+> **Watch Out for "Distinct":** Once a problem says "distinct" or "no repetition," decrease the available choices by `1` for every position that uses the same pool (e.g., $26 \times 25 \times 24$, not $26^3$).
+
 ---
 
 ## 3. Combining Both Rules (Sum + Product Together)
 
-**Strategy:** When a problem involves multiple separate cases, use the **Product Rule** inside each case, then use the **Sum Rule** to add all cases together.
+> [!TIP]
+> **Strategy:** When a problem involves multiple separate cases, use the **Product Rule** inside each case, then use the **Sum Rule** to add all cases together.
 
 ### Worked Examples
 
@@ -117,7 +124,7 @@ Must be either 1 English letter **OR** (1 letter followed by 1 digit):
 
 $$2^1 + 2^2 + 2^3 + 2^4 = 2 + 4 + 8 + 16 = 30$$
 
-*(For length 5 through 8: $2^5 + 2^6 + 2^7 + 2^8$.)*
+(For length 5 through 8: $2^5 + 2^6 + 2^7 + 2^8$.)
 
 **3. 3-Digit Integers (100 to 999) Divisible by 5**
 
@@ -151,8 +158,8 @@ for i = 1 to 4      // 4 iterations
 
 ### Case 2: Non-1 Starting Index
 
-> [!TIP]
-> **Exam Trap:** Whenever a loop does not start at `1`, use $(\text{End} - \text{Start}) + 1$ to count inclusive iterations.
+> [!WARNING]
+> **Exam Trap:** Whenever a loop does not start at `1`, do NOT just subtract `End - Start`. Use $(\text{End} - \text{Start}) + 1$ to count inclusive iterations.
 
 ```text
 for i = 5 to 50      // (50 - 5) + 1 = 46 iterations
@@ -168,7 +175,8 @@ for i = 1 to 4
     for j = 1 to i
 ```
 
-Because the inner loop size changes on every outer iteration, use the **Sum Rule**:
+> [!IMPORTANT]
+> Because the inner loop size changes on every outer iteration, you **cannot** multiply directly — use the **Sum Rule**!
 
 - When $i = 1$: inner loop runs $1$ time
 - When $i = 2$: inner loop runs $2$ times
