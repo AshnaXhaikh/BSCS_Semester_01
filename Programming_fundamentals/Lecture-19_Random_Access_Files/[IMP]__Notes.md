@@ -2,7 +2,7 @@
 
 ![Header](https://img.shields.io/badge/Header-%3Cfstream%3E-2563EB?style=flat-square)
 ![Focus](https://img.shields.io/badge/Focus-Random%20Access%20%7C%20seekg%2Fseekp%20%7C%20Binary%20I%2FO-16A34A?style=flat-square)
-![Style](https://img.shields.io/badge/Style-Anti--Ratta%20%26%20Interactive-EA580C?style=flat-square)
+![Style](https://img.shields.io/badge/%20%26%20Interactive-EA580C?style=flat-square)
 
 ---
 
