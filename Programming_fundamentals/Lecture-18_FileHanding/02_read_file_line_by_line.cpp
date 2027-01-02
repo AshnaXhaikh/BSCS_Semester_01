@@ -20,6 +20,11 @@ int main() {
     while (inFile.getline(line, 256)) {
         cout << line << endl;
     }
+    // Another Way to do the same
+    // while (!inFile.eof()) {  
+    // 	inFile.getline(line, 256); 
+    //     cout << line << endl;
+    // }
 
     inFile.close();   // Always close the file when done
 
