@@ -2,7 +2,7 @@
 
 ![Header](https://img.shields.io/badge/Header-%3Cfstream%3E-2563EB?style=flat-square)
 ![Focus](https://img.shields.io/badge/Focus-Text%20Files%20%26%20Sequential%20Access-16A34A?style=flat-square)
-![Style](https://img.shields.io/badge/Style-Anti--Ratta%20Conceptual%20Notes-EA580C?style=flat-square)
+![Style](https://img.shields.io/badge/%20Conceptual%20Notes-EA580C?style=flat-square)
 
 ---
 
