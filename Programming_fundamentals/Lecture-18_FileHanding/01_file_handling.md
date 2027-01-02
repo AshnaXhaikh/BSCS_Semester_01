@@ -77,14 +77,17 @@ if (!myFile) {
 
 Full syntax: `fileStream.open("filename.txt", mode);`
 
+
 | Mode | Meaning | Behavior |
-| --- | --- | --- |
+| :--- | :--- | :--- |
 | `ios::in` | Input | Opens file for reading |
 | `ios::out` | Output | Creates file if missing; **erases/overwrites** existing contents |
 | `ios::app` | Append | Keeps existing contents; **always writes at the end** |
 | `ios::ate` | At End | Starts cursor at the end on open, but allows moving/writing anywhere |
 | `ios::trunc` | Truncate | Discards existing contents (same default effect as `ios::out`) |
-
+| `ios::nocreate` | No Create | Fails to open if the file does **not** exist *(legacy/exam term)* |
+| `ios::noreplace` | No Replace | Fails to open if the file **already** exists *(legacy/exam term)* |
+| `ios::binary` | Binary | Opens in binary mode (raw bytes, no newline translation) |
 ---
 
 ## 5. Reading & Writing Methods
