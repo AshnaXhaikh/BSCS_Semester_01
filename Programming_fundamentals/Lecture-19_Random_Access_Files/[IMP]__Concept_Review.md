@@ -1,4 +1,4 @@
-```markdown
+
 # 🚀 CS201 Lecture 19: Random Access Files & Binary I/O
 > **Concept Review & Interactive Self-Check**
 
