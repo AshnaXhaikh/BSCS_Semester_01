@@ -55,7 +55,7 @@ C++ splits binary reading into two sides:
 
 * **File side** (where to read *from*): handled beforehand by `seekg()`.
 * **RAM side** (where to dump incoming bytes *into*): handled by the first argument of `.read()` (`&result`).
-
+</details>
 ---
 
 ### 3️⃣ Measuring Full Array Size with `sizeof()`
@@ -79,7 +79,7 @@ file.write(reinterpret_cast<char*>(&scores), sizeof(scores));
 > **Correct Answer: C** (`48` bytes)
 
 `sizeof(arrayName)` measures the **entire contiguous block of memory** allocated for the array, not a single element. With `6` elements of `8` bytes each, `sizeof(scores)` evaluates to `6 * 8 = 48` bytes. *(By contrast, `sizeof(scores[0])` gives `8` bytes.)*
-
+</details>
 ---
 
 ### 4️⃣ Role of `reinterpret_cast<char*>`
@@ -103,7 +103,7 @@ file.write(reinterpret_cast<char*>(&num), sizeof(num));
 > **Correct Answer: D** (It re-labels the `int*` pointer as a `char*` pointer.)
 
 `.write()` and `.read()` only accept `char*` pointers so they can handle raw bytes of any type. `reinterpret_cast<char*>(&num)` does **not** measure size or change data—it simply re-labels the memory address as a raw byte pointer.
-
+</details>
 ---
 
 ### 5️⃣ Purpose of the `streampos` Data Type
@@ -122,7 +122,7 @@ Why does `tellg()` typically return `streampos` instead of `int`?
 > **Correct Answer: B** (Because `streampos` safely handles very large files.)
 
 A standard 32-bit `int` overflows around 2 GB (~2.1 billion bytes). `streampos` is C++'s dedicated type for file positions, ensuring large files can be addressed safely and matching the parameter type expected by `seekg()` and `seekp()`.
-
+</details>
 ---
 
 ### 6️⃣ Automatic Cursor Advancement After `.read()`
@@ -141,7 +141,7 @@ An `fstream` reads Record #2 (`44` bytes) after calling `file.seekg(44, ios::beg
 > **Correct Answer: C** (`88`)
 
 Reading raw bytes automatically advances the reading cursor by the number of bytes read. Starting at byte `44` and reading `44` bytes moves the get pointer from **`44` → `88`**, parking it right at the start of Record #3.
-
+</details>
 ---
 
 ### 7️⃣ Counting Total Fixed-Length Records in a File
@@ -160,7 +160,7 @@ Which pair of statements correctly computes the total number of fixed-length `St
 > **Correct Answer: C** (`file.seekg(0, ios::end);` then `file.tellg() / sizeof(Student)`)
 
 `sizeof(file)` only measures the size of the `fstream` *object in RAM*, not the file on disk. To get the file's total byte size, jump to the end (`seekg(0, ios::end)`), ask for the cursor position (`tellg()`), and divide by the size of one record (`sizeof(Student)`).
-
+</details>
 ---
 
 ### 8️⃣ Overwriting Uninitialized RAM with `.read()`
@@ -179,7 +179,7 @@ What happens when you call `file.read(...)` into a newly declared `Student resul
 > **Correct Answer: C** (The uninitialized garbage in RAM is overwritten.)
 
 A newly declared local struct (`Student result;`) starts out holding leftover garbage values in RAM. Calling `.read()` copies raw bytes from the file straight into that memory block, completely overwriting the garbage with valid record data.
-
+</details>
 ---
 
 ### 9️⃣ Bookmarking and Restoring a File Position
@@ -199,7 +199,7 @@ You want to save your current reading position in `file`, jump to the end to che
 > **Correct Answer: A** (`streampos saved = file.tellg(); file.seekg(0, ios::end); file.seekg(saved);`)
 
 Capture your current byte location with `tellg()` **before** moving the cursor. After jumping to `ios::end` (for instance, to check file size), pass your saved `streampos` variable into the 1-argument overload `file.seekg(saved)` to return directly to that exact spot.
-
+</details>
 ---
 
 ### 🔟 Distinguishing `sizeof(Student)` from `file.tellg()`
@@ -218,3 +218,4 @@ Which statement correctly distinguishes `sizeof(Student)` from `file.tellg()` af
 > **Correct Answer: C** (`sizeof(Student)` is 1 record's RAM size; `tellg()` is total file size.)
 
 `sizeof(Student)` is a compile-time constant telling you the size of **one** `Student` struct in RAM (e.g., `44` bytes). Calling `tellg()` after jumping to `ios::end` returns the **total byte size of the entire file** on disk (e.g., `3 * 44 = 132` bytes).
+</details>
