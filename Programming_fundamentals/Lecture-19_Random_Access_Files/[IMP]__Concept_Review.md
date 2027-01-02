@@ -45,6 +45,9 @@ file.read(reinterpret_cast<char*>(&result), sizeof(Student));
 * [ ] **C)** The destination memory address in RAM.
 * [ ] **D)** The name of the binary file on disk.
 
+<details>
+<summary><b>🔍 Reveal Answer & Explanation</b></summary>
+  
 > [!TIP]
 > **Correct Answer: C** (The destination memory address in RAM.)
 
@@ -69,6 +72,9 @@ file.write(reinterpret_cast<char*>(&scores), sizeof(scores));
 * [ ] **C)** `48` bytes
 * [ ] **D)** `14` bytes
 
+<details>
+<summary><b>🔍 Reveal Answer & Explanation</b></summary> 
+  
 > [!TIP]
 > **Correct Answer: C** (`48` bytes)
 
@@ -90,6 +96,9 @@ file.write(reinterpret_cast<char*>(&num), sizeof(num));
 * [ ] **C)** It moves the file cursor to byte `25`.
 * [ ] **D)** It re-labels the `int*` pointer as a `char*` pointer.
 
+<details>
+<summary><b>🔍 Reveal Answer & Explanation</b></summary>
+  
 > [!TIP]
 > **Correct Answer: D** (It re-labels the `int*` pointer as a `char*` pointer.)
 
@@ -106,6 +115,9 @@ Why does `tellg()` typically return `streampos` instead of `int`?
 * [ ] **C)** Because `streampos` automatically compresses file data.
 * [ ] **D)** Because `int` cannot be printed using `cout`.
 
+<details>
+<summary><b>🔍 Reveal Answer & Explanation</b></summary>
+  
 > [!TIP]
 > **Correct Answer: B** (Because `streampos` safely handles very large files.)
 
@@ -122,6 +134,9 @@ An `fstream` reads Record #2 (`44` bytes) after calling `file.seekg(44, ios::beg
 * [ ] **C)** `88`
 * [ ] **D)** `132`
 
+<details>
+<summary><b>🔍 Reveal Answer & Explanation</b></summary>
+  
 > [!TIP]
 > **Correct Answer: C** (`88`)
 
@@ -138,6 +153,9 @@ Which pair of statements correctly computes the total number of fixed-length `St
 * [ ] **C)** `file.seekg(0, ios::end);` then `file.tellg() / sizeof(Student)`
 * [ ] **D)** `file.seekp(0, ios::end);` then `file.tellg() * sizeof(Student)`
 
+<details>
+<summary><b>🔍 Reveal Answer & Explanation</b></summary>
+  
 > [!TIP]
 > **Correct Answer: C** (`file.seekg(0, ios::end);` then `file.tellg() / sizeof(Student)`)
 
@@ -154,6 +172,9 @@ What happens when you call `file.read(...)` into a newly declared `Student resul
 * [ ] **C)** The uninitialized garbage in RAM is overwritten.
 * [ ] **D)** The call fails silently and leaves `result` unchanged.
 
+<details>
+<summary><b>🔍 Reveal Answer & Explanation</b></summary>
+  
 > [!TIP]
 > **Correct Answer: C** (The uninitialized garbage in RAM is overwritten.)
 
@@ -170,6 +191,10 @@ You want to save your current reading position in `file`, jump to the end to che
 * [ ] **C)** `int saved = file.read(); file.seekg(0, ios::end); file.seekg(saved);`
 * [ ] **D)** `file.seekg(0, ios::end); streampos saved = file.tellg(); file.seekg(saved);`
 
+<details>
+<summary><b>🔍 Reveal Answer & Explanation</b></summary>
+
+  
 > [!TIP]
 > **Correct Answer: A** (`streampos saved = file.tellg(); file.seekg(0, ios::end); file.seekg(saved);`)
 
@@ -186,6 +211,9 @@ Which statement correctly distinguishes `sizeof(Student)` from `file.tellg()` af
 * [ ] **C)** `sizeof(Student)` is 1 record's RAM size; `tellg()` is total file size.
 * [ ] **D)** `sizeof(Student)` moves the cursor; `tellg()` allocates memory.
 
+<details>
+<summary><b>🔍 Reveal Answer & Explanation</b></summary>
+  
 > [!TIP]
 > **Correct Answer: C** (`sizeof(Student)` is 1 record's RAM size; `tellg()` is total file size.)
 
